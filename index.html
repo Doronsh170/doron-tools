@@ -545,11 +545,7 @@
   #topicIndex[hidden], #toolGroups[hidden], .category-back[hidden], .tool-group[hidden] { display: none !important; }
   /* Founder profile */
   .founder-profile { margin: 28px 0 20px; padding: clamp(18px, 3vw, 28px); background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-  .founder-heading { font-size: 15px; font-weight: 700; color: var(--accent-planning); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
-  .founder-heading::-webkit-details-marker { display: none; }
-  .founder-chevron { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-inline-end: 4px; flex-shrink: 0; }
-  .founder-profile[open] .founder-chevron { transform: rotate(225deg); }
-  .founder-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .founder-heading { font-size: 14px; font-weight: 700; color: var(--accent-planning); margin-bottom: 12px; }
   .founder-name { font-size: 21px; font-weight: 800; }
   .founder-role { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
   .founder-profile p:not(.founder-role) { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-top: 8px; }
@@ -620,16 +616,14 @@
       <div id="toolGroups" hidden></div>
       <button type="button" class="category-back" id="categoryBack" hidden>חזרה לכל הקטגוריות</button>
 
-      <details class="founder-profile">
-        <summary class="founder-heading" id="founderHeading">מאחורי הפלטפורמה <span class="founder-chevron" aria-hidden="true"></span></summary>
-        <div class="founder-body">
+      <section class="founder-profile" aria-labelledby="founderHeading">
+        <h2 class="founder-heading" id="founderHeading">מאחורי הפלטפורמה</h2>
         <h3 class="founder-name">דורון שרייבמן</h3>
         <p class="founder-role">פיננסים, דאטה וחדשנות</p>
         <p>בעל כ־20 שנות ניסיון בשוק ההון ובמערכת הבנקאית, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך, בוגר תואר ראשון בתחום הפיננסים ובעל הכשרה מקצועית בתחומי <bdi>Data Analytics</bdi> ו־<bdi>BI</bdi>.</p>
         <p>מתוך שילוב של ניסיון מקצועי בעולם ההשקעות ותשוקה לטכנולוגיה וחדשנות, פיתחתי את <bdi>Doron Tools</bdi>, פלטפורמה עצמאית המשלבת ידע פיננסי, ניתוח נתונים וכלים טכנולוגיים מתקדמים.</p>
         <p>החזון שלי הוא להנגיש מידע פיננסי מורכב באמצעות כלים חכמים, ידידותיים למשתמש ומבוססי נתונים.</p>
-        </div>
-      </details>
+      </section>
 
       <footer class="home-foot">
         <div class="legal-block" role="note" aria-label="גילוי נאות">
