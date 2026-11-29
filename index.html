@@ -549,6 +549,14 @@
   .founder-name { font-size: 21px; font-weight: 800; }
   .founder-role { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
   .founder-profile p:not(.founder-role) { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-top: 8px; }
+  .founder-profile > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+  .founder-profile > summary::-webkit-details-marker { display: none; }
+  .founder-profile > summary::after { content: "+"; font-size: 22px; line-height: 1; }
+  .founder-profile[open] > summary::after { content: "−"; }
+  .founder-profile > summary:focus-visible { outline: 2px solid var(--accent-planning); outline-offset: 5px; }
+  .founder-layout { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: clamp(16px, 3vw, 28px); align-items: start; margin-top: 20px; }
+  .founder-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  @media (max-width: 600px) { .founder-layout { grid-template-columns: minmax(0, 1fr); } .founder-portrait { width: min(100%, 160px); margin-inline: auto; } }
 </style>
 </head>
 <body>
@@ -616,14 +624,19 @@
       <div id="toolGroups" hidden></div>
       <button type="button" class="category-back" id="categoryBack" hidden>חזרה לכל הקטגוריות</button>
 
-      <section class="founder-profile" aria-labelledby="founderHeading">
-        <h2 class="founder-heading" id="founderHeading">מאחורי הפלטפורמה</h2>
+      <details class="founder-profile" aria-labelledby="founderHeading">
+        <summary class="founder-heading" id="founderHeading">מאחורי הפלטפורמה</summary>
+        <div class="founder-layout">
+          <img class="founder-portrait" src="./doron-profile.png" alt="דורון שרייבמן" width="1248" height="1248" loading="lazy" decoding="async">
+          <div class="founder-copy">
         <h3 class="founder-name">דורון שרייבמן</h3>
         <p class="founder-role">פיננסים, דאטה וחדשנות</p>
         <p>בעל כ־20 שנות ניסיון בשוק ההון ובמערכת הבנקאית, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך, בוגר תואר ראשון בתחום הפיננסים ובעל הכשרה מקצועית בתחומי <bdi>Data Analytics</bdi> ו־<bdi>BI</bdi>.</p>
         <p>מתוך שילוב של ניסיון מקצועי בעולם ההשקעות ותשוקה לטכנולוגיה וחדשנות, פיתחתי את <bdi>Doron Tools</bdi>, פלטפורמה עצמאית המשלבת ידע פיננסי, ניתוח נתונים וכלים טכנולוגיים מתקדמים.</p>
         <p>החזון שלי הוא להנגיש מידע פיננסי מורכב באמצעות כלים חכמים, ידידותיים למשתמש ומבוססי נתונים.</p>
-      </section>
+          </div>
+        </div>
+      </details>
 
       <footer class="home-foot">
         <div class="legal-block" role="note" aria-label="גילוי נאות">
