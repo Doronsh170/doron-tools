@@ -120,7 +120,7 @@
   .count small { font-weight: 400; color: var(--muted); font-size: 13px; }
   .sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
   .sort select { height: 36px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0 10px; font-size: 13.5px; cursor: pointer; }
-  .reset { appearance: none; border: 0; background: none; color: var(--c); font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px; }
+  .reset { appearance: none; border: 0; background: none; color: var(--c); font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px; white-space: nowrap; }
 
   .table-wrap { overflow: hidden; }
   table { width: 100%; border-collapse: collapse; }
@@ -210,7 +210,7 @@
     .table-wrap { background: transparent; border: 0; box-shadow: none; }
     thead { display: none; }
     table, tbody, td { display: block; width: 100%; }
-    tbody tr { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; }
+    tbody tr { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 10px; }
     tbody tr + tr td { border-top: 0; }
     td { padding: 0; }
     td.name { grid-column: 1 / -1; }
@@ -413,6 +413,7 @@
         { h: 'קרן', k: 'name', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '</strong><span class="sub">' + esc(x.id) + ' · ' + esc(x.manager) + '</span></td>'; } },
         { h: 'אפיק', k: 'major', cell: function (x) { return '<td class="wide" data-label="אפיק"><span class="soft">' + esc(x.major || '') + '</span></td>'; } },
         { h: 'דמי ניהול', n: 1, k: 'fee', cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'שווי נכסים', n: 1, k: 'size', d: 'desc', cell: function (x) { return '<td class="n" data-label="שווי נכסים">' + ils(x.assets) + '</td>'; } },
         { h: 'מתחילת השנה', n: 1, k: 'ytd', d: 'desc', cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
         { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
       ],
@@ -445,6 +446,7 @@
         { h: 'קרן', k: 'name', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '<span class="sym">' + esc(x.id) + '</span></strong><span class="sub">' + esc(x.issuer) + '</span></td>'; } },
         { h: 'תחום', k: 'cat', cell: function (x) { return '<td class="wide" data-label="תחום"><span class="soft">' + esc(x.cat) + '</span></td>'; } },
         { h: 'דמי ניהול', n: 1, k: 'fee', cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'נכסים מנוהלים', n: 1, k: 'size', d: 'desc', cell: function (x) { return '<td class="n" data-label="נכסים מנוהלים">' + usd(x.aum) + '</td>'; } },
         { h: 'מתחילת השנה', n: 1, k: 'ytd', d: 'desc', cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
         { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
       ],
@@ -471,12 +473,13 @@
         { key: 'fee', label: 'דמי ניהול עד', fee: true },
         { key: 'open', label: 'פתוח לכלל הציבור בלבד', check: true, dflt: true }
       ],
-      sizeLabel: 'נכסים',
+      sizeLabel: 'היקף נכסים',
       size: function (x) { return x.assets; },
       cols: [
         { h: 'מסלול', k: 'name', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '</strong><span class="sub">' + esc(x.id) + ' · ' + esc(x.company) + '</span></td>'; } },
         { h: 'סוג מוצר', k: 'product', cell: function (x) { return '<td class="wide" data-label="סוג מוצר"><span class="soft">' + esc(x.product) + (x.track ? ' · ' + esc(x.track) : '') + '</span></td>'; } },
         { h: 'דמי ניהול', n: 1, k: 'fee', cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'היקף נכסים', n: 1, k: 'size', d: 'desc', cell: function (x) { return '<td class="n" data-label="היקף נכסים">' + ils(x.assets) + '</td>'; } },
         { h: 'מתחילת השנה', n: 1, k: 'ytd', d: 'desc', cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
         { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
       ],
