@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מאתר מוצרי השקעה | Doron Tools</title>
-<meta name="description" content="קרנות נאמנות בישראל, קרנות סל בארה״ב, גמל ופנסיה. איתור והשוואה במקום אחד.">
+<meta name="description" content="איתור קרנות נאמנות בישראל, קרנות סל בארה״ב ומסלולי גמל ופנסיה, במקום אחד.">
 <link rel="canonical" href="https://doron-tools.com/finder/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(7,121,92)'/%3E%3Cstop offset='1' stop-color='rgb(45,111,186)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23fff' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,167 +15,175 @@
     --ink: #0f2438;
     --text: #1a2332;
     --text-2: #4a5769;
-    --muted: #616f82;
+    --muted: #66748a;
     --line: #dce5ed;
+    --line-2: #e8eef3;
+    --surface: #fff;
     --focus: #1d5fb0;
     --funds: #2d6fba;  --funds-tint: #eaf1fa;
     --etf: #7355a4;    --etf-tint: #f1ecf8;
     --gemel: #07795c;  --gemel-tint: #e6f3ef;
+    --c: var(--funds); --tint: var(--funds-tint);
   }
   * { box-sizing: border-box; }
   html { background: #f8fafb; }
-  html, body { min-height: 100%; margin: 0; }
   body {
+    margin: 0; min-height: 100vh;
     font-family: 'Heebo', Arial, sans-serif;
     color: var(--text);
     background: radial-gradient(ellipse at 12% 0%, #dcecf6 0, transparent 42%), linear-gradient(145deg, #f1f5f9, #f8fafb 65%);
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+  [data-id="funds"], body[data-tab="funds"] { --c: var(--funds); --tint: var(--funds-tint); }
+  [data-id="etf"],   body[data-tab="etf"]   { --c: var(--etf);   --tint: var(--etf-tint); }
+  [data-id="gemel"], body[data-tab="gemel"] { --c: var(--gemel); --tint: var(--gemel-tint); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px); }
 
   /* ---------- Landing ---------- */
-  .landing { max-width: 1180px; margin: 0 auto; padding: clamp(14px, 3vw, 36px) clamp(14px, 3vw, 32px) 28px; }
-  .landing[hidden] { display: none; }
-  .back-home {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 13.5px; font-weight: 600; color: var(--text-2);
-    text-decoration: none; margin-bottom: 14px;
-  }
-  .back-home:hover { color: var(--text); }
-  .back-home .mark {
-    width: 28px; height: 28px; border-radius: 8px;
-    display: grid; place-items: center;
-    color: #fff; font-size: 11.5px; font-weight: 800;
-    background: linear-gradient(135deg, #07795c, #2d6fba);
-  }
+  .landing { padding-top: clamp(16px, 3vw, 36px); padding-bottom: 28px; }
+  .landing[hidden], .work[hidden] { display: none; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--text-2); margin-bottom: 14px; }
+  .brand .mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 11.5px; font-weight: 800; background: linear-gradient(135deg, #07795c, #2d6fba); }
   .hero {
     position: relative; isolation: isolate; overflow: hidden;
-    padding: clamp(28px, 5vw, 58px);
-    border-radius: 28px;
+    padding: clamp(28px, 5vw, 58px); border-radius: 28px; color: #f8fafc;
     background: radial-gradient(ellipse at 9% 15%, #164c58 0, transparent 50%), linear-gradient(125deg, #0a182c, #112b42 65%, #143b48);
-    border: 1px solid #284658;
-    box-shadow: 0 18px 48px rgba(15, 36, 55, .15);
-    color: #f8fafc;
+    border: 1px solid #284658; box-shadow: 0 18px 48px rgba(15, 36, 55, .15);
   }
-  .hero::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background-image: linear-gradient(rgba(153,220,228,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(153,220,228,.10) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: linear-gradient(90deg, #000, transparent 70%);
-  }
-  .hero::after {
-    content: ""; position: absolute; z-index: -1; pointer-events: none;
-    width: 300px; height: 300px; left: -65px; top: -100px;
-    border: 1px solid rgba(125,231,220,.23); border-radius: 50%;
-    box-shadow: 0 0 0 30px rgba(125,231,220,.04), 0 0 0 65px rgba(125,231,220,.04), 0 0 0 100px rgba(125,231,220,.035);
-  }
-  .eyebrow {
-    display: inline-block; color: #a7f3df; font-size: 12.5px; font-weight: 600;
-    padding: 6px 12px; border: 1px solid rgba(167,243,223,.28); background: rgba(167,243,223,.07);
-    border-radius: 999px; margin: 0 0 16px;
-  }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(153,220,228,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(153,220,228,.10) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(90deg, #000, transparent 70%); }
+  .hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 300px; height: 300px; left: -65px; top: -100px; border: 1px solid rgba(125,231,220,.23); border-radius: 50%; box-shadow: 0 0 0 30px rgba(125,231,220,.04), 0 0 0 65px rgba(125,231,220,.04), 0 0 0 100px rgba(125,231,220,.035); }
+  .eyebrow { display: inline-block; color: #a7f3df; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border: 1px solid rgba(167,243,223,.28); background: rgba(167,243,223,.07); border-radius: 999px; margin: 0 0 16px; }
   .hero h1 { margin: 0 0 12px; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.14; letter-spacing: -1px; }
   .hero p.lead { margin: 0; color: #d2e0eb; font-size: clamp(15px, 1.3vw, 17.5px); line-height: 1.8; max-width: 56ch; }
-
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
   .card {
-    appearance: none; font: inherit; color: inherit; text-align: right; cursor: pointer;
-    position: relative;
-    display: flex; flex-direction: column; gap: 10px;
-    padding: 24px 22px 22px;
-    border: 1px solid var(--line); border-radius: 22px;
-    background: linear-gradient(145deg, #fff, #f9fbfc);
-    box-shadow: 0 5px 18px rgba(20,45,68,.045);
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    appearance: none; text-align: right; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px;
+    border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, #fff, #f9fbfc);
+    box-shadow: 0 5px 18px rgba(20,45,68,.045); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
   .card:hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 12px 28px rgba(20,45,68,.11); }
   .card-icon { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: var(--tint); color: var(--c); margin-bottom: 4px; }
-  .card h2 { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.35; letter-spacing: -.2px; }
+  .card h2 { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.35; }
   .card p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--text-2); }
   .card .meta { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .chip { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--tint); color: var(--c); }
+  .chip-count { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--tint); color: var(--c); }
   .go { font-size: 14px; font-weight: 700; color: var(--c); white-space: nowrap; }
-  [data-id="funds"] { --c: var(--funds); --tint: var(--funds-tint); }
-  [data-id="etf"]   { --c: var(--etf);   --tint: var(--etf-tint); }
-  [data-id="gemel"] { --c: var(--gemel); --tint: var(--gemel-tint); }
-
-  .note {
-    margin-top: 22px; padding: 14px 18px;
-    border: 1px solid var(--line); border-radius: 16px;
-    background: rgba(255,255,255,.72);
-    font-size: 12.5px; line-height: 1.75; color: var(--muted);
-  }
+  .note { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.72); font-size: 12.5px; line-height: 1.75; color: var(--muted); }
   .note strong { color: var(--text-2); }
 
   /* ---------- Workspace ---------- */
-  .work { position: fixed; inset: 0; display: flex; flex-direction: column; background: #fff; }
-  .work[hidden] { display: none; }
-  .bar {
-    flex: 0 0 auto;
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px clamp(10px, 2.5vw, 24px);
-    background: linear-gradient(125deg, #0a182c, #112b42 65%, #143b48);
-    color: #f8fafc;
-  }
-  .bar-back {
-    appearance: none; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
-    color: #e6eef5; font: inherit; font-size: 13px; font-weight: 600;
-    border-radius: 10px; padding: 8px 12px; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-  }
+  .bar { position: sticky; top: 0; z-index: 20; background: linear-gradient(125deg, #0a182c, #112b42 65%, #143b48); color: #f8fafc; box-shadow: 0 4px 18px rgba(10,24,44,.18); }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .bar-back { appearance: none; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #e6eef5; font-size: 13px; font-weight: 600; border-radius: 10px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
   .bar-back:hover { background: rgba(255,255,255,.12); }
-  .seg {
-    display: flex; gap: 4px; padding: 4px;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
-    border-radius: 13px; margin-inline: auto;
-  }
-  .seg button {
-    appearance: none; border: 0; background: transparent; cursor: pointer;
-    font: inherit; font-size: 14px; font-weight: 600; color: #c9d7e3;
-    padding: 8px 16px; border-radius: 10px;
-    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-  }
+  .seg { display: flex; gap: 4px; padding: 4px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 13px; margin-inline: auto; }
+  .seg button { appearance: none; border: 0; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: #c9d7e3; padding: 8px 16px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
   .seg button svg.i { width: 18px; height: 18px; }
   .seg button:hover { color: #fff; background: rgba(255,255,255,.06); }
   .seg button[aria-selected="true"] { background: #fff; color: var(--c); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-  .bar-ext {
-    color: #c9d7e3; text-decoration: none; font-size: 13px; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    padding: 8px 10px; border-radius: 10px;
-  }
-  .bar-ext:hover { color: #fff; background: rgba(255,255,255,.08); }
-  .bar-ext svg.i { width: 17px; height: 17px; }
+  .bar-spacer { width: 74px; }
 
-  .stage { position: relative; flex: 1 1 auto; min-height: 0; background: #fff; }
-  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
-  .stage iframe[hidden] { display: none; }
-  .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; pointer-events: none; }
-  .loading[hidden] { display: none; }
+  .work main { padding-top: 22px; padding-bottom: 40px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 5px 18px rgba(20,45,68,.045); }
+  .search-panel { padding: clamp(16px, 2.4vw, 26px); }
+  .search-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .search-head .card-icon { margin: 0; width: 46px; height: 46px; border-radius: 13px; }
+  .search-head h2 { margin: 0; font-size: clamp(19px, 2vw, 23px); }
+  .search-head p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+  .q-row { position: relative; }
+  .q-row svg.i { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); color: var(--muted); width: 22px; height: 22px; pointer-events: none; }
+  #q { width: 100%; height: 54px; padding: 0 50px 0 46px; border: 1.5px solid var(--line); border-radius: 14px; background: #fbfcfd; font-size: 16.5px; transition: border-color .15s, box-shadow .15s, background .15s; }
+  #q:focus { outline: none; border-color: var(--c); background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 14%, transparent); }
+  #q::-webkit-search-cancel-button { display: none; }
+  .q-clear { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); appearance: none; border: 0; background: var(--line-2); color: var(--text-2); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 15px; line-height: 1; }
+  .q-clear[hidden] { display: none; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .quick button { appearance: none; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--text-2); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 999px; transition: border-color .15s, color .15s, background .15s; }
+  .quick button:hover { border-color: var(--c); color: var(--c); }
+  .quick button.on { background: var(--tint); border-color: var(--c); color: var(--c); font-weight: 600; }
+  .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field span { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+  .field select { height: 42px; border: 1px solid var(--line); border-radius: 11px; background: #fff; padding: 0 12px; font-size: 14px; min-width: 0; cursor: pointer; }
+  .field select:focus { outline: none; border-color: var(--c); }
+  .check { flex-direction: row; align-items: center; gap: 8px; align-self: end; height: 42px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--c); }
+  .check span { font-weight: 500; font-size: 13.5px; }
 
-  .gate { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: #f4f7fa; overflow: auto; }
+  .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 22px 4px 10px; }
+  .count { font-size: 15px; font-weight: 700; }
+  .count small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .sort select { height: 36px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0 10px; font-size: 13.5px; cursor: pointer; }
+  .reset { appearance: none; border: 0; background: none; color: var(--c); font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px; }
+
+  .table-wrap { overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { text-align: right; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 12px 16px; background: #f7f9fb; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th.n, td.n { text-align: left; }
+  tbody tr { cursor: pointer; transition: background .12s; }
+  tbody tr:hover { background: color-mix(in srgb, var(--tint) 55%, #fff); }
+  tbody tr + tr td { border-top: 1px solid var(--line-2); }
+  td { padding: 13px 16px; font-size: 14px; vertical-align: middle; }
+  td.n { font-variant-numeric: tabular-nums; direction: ltr; white-space: nowrap; }
+  td.name strong { display: block; font-weight: 600; font-size: 14.5px; line-height: 1.4; }
+  td.name .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  td.name .sym { display: inline-block; font-weight: 700; font-size: 12px; color: var(--c); background: var(--tint); padding: 1px 7px; border-radius: 6px; margin-inline-start: 6px; direction: ltr; }
+  td .soft { color: var(--text-2); font-size: 13.5px; }
+  .na { color: #a3afbf; }
+  .neg { color: #b4232a; }
+  .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 14.5px; }
+  .empty[hidden] { display: none; }
+  .more { display: block; margin: 14px auto 0; appearance: none; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 11px; padding: 10px 22px; font-size: 14px; font-weight: 600; color: var(--c); }
+  .more:hover { border-color: var(--c); }
+  .more[hidden] { display: none; }
+  .data-note { margin: 18px 4px 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+  /* ---------- Detail drawer ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(10,24,44,.38); z-index: 40; opacity: 0; transition: opacity .2s; }
+  .scrim.open { opacity: 1; }
+  .scrim[hidden], .drawer[hidden] { display: none; }
+  .drawer { position: fixed; z-index: 41; top: 0; bottom: 0; left: 0; width: min(460px, 100%); background: #fff; box-shadow: 10px 0 40px rgba(10,24,44,.18); display: flex; flex-direction: column; transform: translateX(-100%); transition: transform .22s ease; }
+  .drawer.open { transform: none; }
+  .drawer-head { padding: 22px 22px 18px; border-bottom: 1px solid var(--line-2); background: linear-gradient(180deg, var(--tint), #fff); }
+  .drawer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .drawer-kind { font-size: 12px; font-weight: 700; color: var(--c); }
+  .drawer h3 { margin: 6px 0 4px; font-size: 20px; line-height: 1.35; }
+  .drawer-id { font-size: 13px; color: var(--muted); }
+  .x { appearance: none; border: 1px solid var(--line); background: #fff; width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 18px; line-height: 1; flex: 0 0 auto; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .kpi span { display: block; font-size: 11.5px; color: var(--muted); }
+  .kpi b { display: block; font-size: 17px; margin-top: 2px; direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+  .kpi b .na { font-size: 14px; font-weight: 500; }
+  .drawer-body { padding: 8px 22px 22px; overflow: auto; }
+  dl { margin: 0; }
+  .kv { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-2); font-size: 14px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 500; }
+  .kv dd.n { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+  .drawer-foot { margin-top: 16px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+  /* ---------- Gate ---------- */
+  .gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(10,24,44,.45); }
   .gate[hidden] { display: none; }
-  .gate-card {
-    max-width: 500px; width: 100%;
-    background: #fff; border: 1px solid var(--line); border-radius: 22px;
-    padding: 28px 26px; box-shadow: 0 10px 30px rgba(20,45,68,.08);
-  }
-  .gate-card .card-icon { --c: var(--funds); --tint: var(--funds-tint); }
+  .gate-card { max-width: 500px; width: 100%; background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 20px 50px rgba(10,24,44,.25); }
   .gate-card h2 { margin: 6px 0 4px; font-size: 20px; }
   .gate-card .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
   .gate-card .body { font-size: 14.5px; line-height: 1.75; color: var(--text-2); }
   .gate-card .body p { margin: 0 0 6px; }
   .gate-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-  .btn {
-    appearance: none; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-    border-radius: 11px; padding: 10px 16px;
-    border: 1px solid #cfd6e0; background: #fff; color: var(--text);
-  }
+  .btn { appearance: none; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 11px; padding: 10px 16px; border: 1px solid #cfd6e0; background: #fff; }
   .btn:hover { background: #eef1f5; }
   .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
   .btn-primary:hover { background: #1c3a55; }
 
+  @media (max-width: 960px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
     .cards { grid-template-columns: 1fr; gap: 12px; }
     .card { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 18px; gap: 6px 14px; }
@@ -186,183 +194,538 @@
     .hero { border-radius: 22px; }
   }
   @media (max-width: 760px) {
-    .bar { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
-    .bar-back .lbl, .bar-ext .lbl { display: none; }
+    .bar .wrap { flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+    .bar-spacer { display: none; }
     .seg { order: 3; flex-basis: 100%; margin: 0; }
-    .seg button { flex: 1; justify-content: center; padding: 8px 4px; font-size: 13px; gap: 5px; }
+    .seg button { flex: 1; justify-content: center; padding: 8px 4px; font-size: 13px; }
     .seg button svg.i { display: none; }
-    .bar-ext { margin-inline-start: auto; }
+    .search-head p { display: none; }
+    .table-wrap { background: transparent; border: 0; box-shadow: none; }
+    thead { display: none; }
+    table, tbody, td { display: block; width: 100%; }
+    tbody tr { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; }
+    tbody tr + tr td { border-top: 0; }
+    td { padding: 0; }
+    td.name { grid-column: 1 / -1; }
+    td.wide { grid-column: 1 / -1; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); }
+    td.n { text-align: right; }
+    td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); direction: rtl; margin-bottom: 1px; }
+    td.wide[data-label]::before { display: none; }
+    .kv { grid-template-columns: 120px 1fr; }
+    .drawer { top: auto; width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; transform: translateY(100%); }
   }
-  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } .drawer, .scrim { transition: none; } }
 </style>
 </head>
-<body>
+<body data-tab="funds">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="ic-funds" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M5 20.5V10M9.7 20.5V10M14.3 20.5V10M19 20.5V10"/><path d="M3.5 8.5L12 3.5l8.5 5z"/></symbol>
   <symbol id="ic-etf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></symbol>
   <symbol id="ic-gemel" viewBox="0 0 24 24"><path d="M12 20.5c-4.4 0-8-2.9-8-6.8C4 9 8.4 6.2 12 3.5c3.6 2.7 8 5.5 8 10.2 0 3.9-3.6 6.8-8 6.8z"/><path d="M12 20.5v-8M12 15.5l3-3M12 13.5l-2.5-2.5"/></symbol>
-  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L12 12"/><path d="M18.5 13.8v4.4a1.8 1.8 0 01-1.8 1.8H5.8A1.8 1.8 0 014 18.2V7.3a1.8 1.8 0 011.8-1.8h4.4"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
 </svg>
 
-<!-- Landing -->
-<main class="landing" id="landing">
-  <a class="back-home" href="https://doron-tools.com/"><span class="mark" aria-hidden="true">DS</span>Doron Tools</a>
-
+<!-- ================= Landing ================= -->
+<div class="landing wrap" id="landing">
+  <div class="brand"><span class="mark" aria-hidden="true">DS</span>Doron Tools</div>
   <header class="hero">
     <p class="eyebrow">מאתר מוצרי השקעה</p>
     <h1>מה מחפשים היום?</h1>
     <p class="lead">קרנות נאמנות, קרנות סל אמריקאיות, גמל ופנסיה. שלושה עולמות שבדרך כלל מחפשים בשלושה מקומות שונים, ריכזתי כאן במקום אחד.</p>
   </header>
-
   <section class="cards" aria-label="בחירת מאתר">
     <button type="button" class="card" data-id="funds">
       <span class="card-icon" aria-hidden="true"><svg class="i"><use href="#ic-funds"></use></svg></span>
       <h2>קרנות נאמנות בישראל</h2>
-      <p>כל הקרנות מנתוני מאי״ה. מחפשים לפי שם, מנהל, סיווג או דמי ניהול, ומשווים תשואות מול הקטגוריה.</p>
-      <span class="meta"><span class="chip">כ־2,500 קרנות</span><span class="go">לחיפוש ←</span></span>
+      <p>כל הקרנות מנתוני מאי״ה. מחפשים לפי שם, מספר קרן, מנהל או אפיק השקעה.</p>
+      <span class="meta"><span class="chip-count">כ־2,500 קרנות</span><span class="go">לחיפוש ←</span></span>
     </button>
     <button type="button" class="card" data-id="etf">
       <span class="card-icon" aria-hidden="true"><svg class="i"><use href="#ic-etf"></use></svg></span>
       <h2>קרנות סל בארה״ב</h2>
-      <p>אלפיים קרנות הסל הגדולות בוול סטריט. מסננים לפי סקטור, מנפיק ודמי ניהול, ורואים מי מוביל בכל תחום.</p>
-      <span class="meta"><span class="chip">2,000 קרנות סל</span><span class="go">לחיפוש ←</span></span>
+      <p>אלפיים קרנות הסל הגדולות בוול סטריט. מחפשים לפי סימבול, שם, מנפיק או תחום השקעה.</p>
+      <span class="meta"><span class="chip-count">2,000 קרנות סל</span><span class="go">לחיפוש ←</span></span>
     </button>
     <button type="button" class="card" data-id="gemel">
       <span class="card-icon" aria-hidden="true"><svg class="i"><use href="#ic-gemel"></use></svg></span>
       <h2>גמל, השתלמות ופנסיה</h2>
-      <p>מסלולי החיסכון לטווח ארוך, מגמל נט ופנסיה נט. משווים תשואות לאורך שנים ודמי ניהול בין הגופים.</p>
-      <span class="meta"><span class="chip">כ־1,200 מסלולים</span><span class="go">לחיפוש ←</span></span>
+      <p>מסלולי החיסכון לטווח ארוך מגמל נט ופנסיה נט. מחפשים לפי שם מסלול, גוף מנהל או סוג מוצר.</p>
+      <span class="meta"><span class="chip-count">כ־1,200 מסלולים</span><span class="go">לחיפוש ←</span></span>
     </button>
   </section>
+  <p class="note"><strong>גילוי נאות:</strong> דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים; ככל שלא צוין אחרת, לכותב אין עניין אישי בנושא הפרסום. אין לראות במידע המלצה לקנייה, מכירה או החזקה של ניירות ערך או לביצוע פעולה במוצר פיננסי או פנסיוני. ט.ל.ח.</p>
+</div>
 
-  <p class="note"><strong>גילוי נאות:</strong> דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים. אין לראות בו המלצה לביצוע פעולה במוצר פיננסי או פנסיוני. ט.ל.ח.</p>
-</main>
-
-<!-- Workspace -->
-<section class="work" id="work" hidden aria-label="מאתר">
+<!-- ================= Workspace ================= -->
+<div class="work" id="work" hidden>
   <div class="bar">
-    <button type="button" class="bar-back" id="toLanding">→ <span class="lbl">חזרה</span></button>
-    <div class="seg" role="tablist" aria-label="בחירת מאתר">
-      <button type="button" role="tab" data-id="funds" id="tab-funds"><svg class="i" aria-hidden="true"><use href="#ic-funds"></use></svg>קרנות נאמנות</button>
-      <button type="button" role="tab" data-id="etf" id="tab-etf"><svg class="i" aria-hidden="true"><use href="#ic-etf"></use></svg>קרנות סל בארה״ב</button>
-      <button type="button" role="tab" data-id="gemel" id="tab-gemel"><svg class="i" aria-hidden="true"><use href="#ic-gemel"></use></svg>גמל ופנסיה</button>
+    <div class="wrap">
+      <button type="button" class="bar-back" id="toLanding">→ חזרה</button>
+      <div class="seg" role="tablist" aria-label="בחירת מאתר">
+        <button type="button" role="tab" data-id="funds" id="tab-funds"><svg class="i" aria-hidden="true"><use href="#ic-funds"></use></svg>קרנות נאמנות</button>
+        <button type="button" role="tab" data-id="etf" id="tab-etf"><svg class="i" aria-hidden="true"><use href="#ic-etf"></use></svg>קרנות סל בארה״ב</button>
+        <button type="button" role="tab" data-id="gemel" id="tab-gemel"><svg class="i" aria-hidden="true"><use href="#ic-gemel"></use></svg>גמל ופנסיה</button>
+      </div>
+      <span class="bar-spacer" aria-hidden="true"></span>
     </div>
-    <a class="bar-ext" id="externalBtn" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-ext"></use></svg><span class="lbl">חלון חדש</span></a>
   </div>
 
-  <div class="stage" id="stage" role="tabpanel">
-    <div class="loading" id="loading">רגע, טוען…</div>
-    <div class="gate" id="gate" hidden>
-      <div class="gate-card" role="dialog" aria-labelledby="gateTitle">
-        <span class="card-icon" aria-hidden="true"><svg class="i"><use href="#ic-funds"></use></svg></span>
-        <h2 id="gateTitle">לפני שנכנסים</h2>
-        <p class="sub">גילוי נאות למאתר הקרנות</p>
-        <div class="body">
-          <p><strong>הכלי מיועד ליועצי השקעות בלבד.</strong></p>
-          <p>המידע המוצג בכלי אינו מהווה ייעוץ השקעות או המלצה לביצוע פעולה כלשהי.</p>
-        </div>
-        <div class="gate-actions">
-          <button type="button" class="btn btn-primary" id="gateAccept">קראתי ואני מאשר</button>
-          <button type="button" class="btn" id="gateBack">חזרה</button>
-        </div>
+  <main class="wrap" role="tabpanel">
+    <section class="panel search-panel">
+      <div class="search-head">
+        <span class="card-icon" aria-hidden="true"><svg class="i"><use id="headIcon" href="#ic-funds"></use></svg></span>
+        <div><h2 id="headTitle"></h2><p id="headSub"></p></div>
+      </div>
+      <div class="q-row">
+        <svg class="i" aria-hidden="true"><use href="#ic-search"></use></svg>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="חיפוש">
+        <button type="button" class="q-clear" id="qClear" aria-label="נקה חיפוש" hidden>×</button>
+      </div>
+      <div class="quick" id="quick" aria-label="חיפושים נפוצים"></div>
+      <div class="filters" id="filters"></div>
+    </section>
+
+    <div class="results-head">
+      <div class="count" id="count" role="status" aria-live="polite"></div>
+      <div class="sort">
+        <button type="button" class="reset" id="reset">ניקוי חיפוש וסינון</button>
+        <label for="sort">מיון</label>
+        <select id="sort"></select>
       </div>
     </div>
+    <div class="panel table-wrap">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>לא נמצאו תוצאות. נסו מילה אחרת או הסירו חלק מהסינונים.</div>
+    </div>
+    <button type="button" class="more" id="more" hidden>הצג עוד</button>
+    <p class="data-note" id="dataNote"></p>
+    <p class="note">דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים. תשואות עבר אינן מבטיחות תשואות בעתיד. ט.ל.ח.</p>
+  </main>
+</div>
+
+<!-- Detail drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="drawer-head">
+    <div class="drawer-top">
+      <div><div class="drawer-kind" id="dKind"></div><h3 id="dTitle"></h3><div class="drawer-id" id="dId"></div></div>
+      <button type="button" class="x" id="dClose" aria-label="סגור">×</button>
+    </div>
+    <div class="kpis" id="dKpis"></div>
   </div>
-</section>
+  <div class="drawer-body"><dl id="dList"></dl><p class="drawer-foot" id="dFoot"></p></div>
+</aside>
+
+<!-- Disclaimer gate (funds) -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle" data-id="funds">
+    <span class="card-icon" aria-hidden="true"><svg class="i"><use href="#ic-funds"></use></svg></span>
+    <h2 id="gateTitle">גילוי נאות</h2>
+    <p class="sub">יש לקרוא ולאשר לפני הכניסה למאתר הקרנות</p>
+    <div class="body">
+      <p>דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים; ככל שלא צוין אחרת, לכותב אין עניין אישי בנושא הפרסום.</p>
+      <p>אין לראות במידע המלצה לקנייה, מכירה או החזקה של ניירות ערך. כל שימוש במידע ובכלי נעשה באחריות המשתמש. ט.ל.ח.</p>
+    </div>
+    <div class="gate-actions">
+      <button type="button" class="btn btn-primary" id="gateAccept">קראתי ואני מאשר</button>
+      <button type="button" class="btn" id="gateBack">חזרה</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
   'use strict';
 
+  /* ---------- Formatting ---------- */
+  var nf2 = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var nf1 = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var nf0 = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 0 });
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function na() { return '<span class="na">אין נתון</span>'; }
+  function pct(v, signed) {
+    if (v == null) return na();
+    var s = nf2.format(Math.abs(v)) + '%';
+    if (v < 0) s = '-' + s;
+    else if (signed && v > 0) s = '+' + s;
+    return v < 0 && signed ? '<span class="neg">' + s + '</span>' : s;
+  }
+  function ils(m) { // millions of NIS
+    if (m == null) return na();
+    return m >= 1000 ? nf1.format(m / 1000) + ' מיליארד ₪' : nf0.format(m) + ' מיליון ₪';
+  }
+  function usd(v) {
+    if (v == null) return na();
+    if (v >= 1e12) return '$' + nf2.format(v / 1e12) + ' טריליון';
+    if (v >= 1e9) return '$' + nf1.format(v / 1e9) + ' מיליארד';
+    return '$' + nf0.format(v / 1e6) + ' מיליון';
+  }
+  function ym(s) { return s && s.length === 6 ? s.slice(4) + '/' + s.slice(0, 4) : (s || ''); }
+  function dmy(s) { if (!s) return ''; var d = String(s).slice(0, 10).split('-'); return d.length === 3 ? d[2] + '.' + d[1] + '.' + d[0] : s; }
+
+  /* ---------- Search normalisation ---------- */
+  var SYN = { 'נאסדק': 'nasdaq', 'נסדק': 'nasdaq', 'ביטקוין': 'bitcoin', 'כספיות': 'כספית' };
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/s\s*&\s*p/g, 'sp')
+      .replace(/["'״׳`´]/g, '')
+      .replace(/[^0-9a-z֐-׿%/.]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function syn(n) {
+    Object.keys(SYN).forEach(function (k) { n = n.replace(new RegExp(k, 'g'), SYN[k]); });
+    return n;
+  }
+  function tokens(q) { var n = syn(norm(q)); return n ? n.split(' ') : []; }
+  // A token must start a word; a single Hebrew prefix letter (ה, ו, ב, ל, מ, ש, כ) is allowed before it.
+  function tokenRe(t) { return new RegExp('(^| )[\u05d4\u05d5\u05d1\u05dc\u05de\u05e9\u05db]?' + t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')); }
+
+  /* ---------- Tool definitions ---------- */
   var TOOLS = {
-    funds: { url: 'https://funds.doron-tools.com/', name: 'קרנות נאמנות בישראל', gate: true },
-    etf:   { url: 'https://etf.doron-tools.com/US_ETF_Market_Atlas.html?embed=finder#finder', name: 'קרנות סל בארה״ב' },
-    gemel: { url: 'https://gemel.doron-tools.com/', name: 'גמל, השתלמות ופנסיה' }
+    funds: {
+      title: 'קרנות נאמנות בישראל', icon: '#ic-funds', kind: 'קרן נאמנות',
+      sub: 'קרנות נאמנות וקרנות סל הנסחרות בישראל, מנתוני מאי״ה.',
+      placeholder: 'שם קרן, מספר קרן או מנהל. למשל: S&P 500, כספית, הראל',
+      quick: ['S&P 500', 'Nasdaq 100', 'ת״א 125', 'כספית', 'אג״ח חו״ל', 'אג״ח מדינה'],
+      gate: true,
+      rec: function (r) { return { id: r[0], name: r[1], manager: r[2], major: r[3], main: r[4], type: r[5], fee: r[6], trusteeFee: r[7], shares: r[8], fx: r[9], assets: r[10], ytd: r[11], y1: r[12], std: r[13], asOf: r[14], alias: r[15] }; },
+      hay: function (x) { return [x.name, x.id, x.manager, x.major, x.main, x.type, x.alias].join(' '); },
+      filters: [
+        { key: 'manager', label: 'מנהל הקרן', all: 'כל המנהלים' },
+        { key: 'major', label: 'אפיק השקעה', all: 'כל האפיקים' },
+        { key: 'type', label: 'סוג קרן', all: 'כל הסוגים' },
+        { key: 'fee', label: 'דמי ניהול עד', fee: true }
+      ],
+      sorts: [['rel', 'התאמה לחיפוש'], ['name', 'שם'], ['fee', 'דמי ניהול, מהנמוך לגבוה'], ['size', 'שווי נכסים, מהגדול לקטן']],
+      size: function (x) { return x.assets; },
+      cols: [
+        { h: 'קרן', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '</strong><span class="sub">' + esc(x.id) + ' · ' + esc(x.manager) + '</span></td>'; } },
+        { h: 'אפיק', cell: function (x) { return '<td class="wide" data-label="אפיק"><span class="soft">' + esc(x.major || '') + '</span></td>'; } },
+        { h: 'דמי ניהול', n: 1, cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'מתחילת השנה', n: 1, cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
+        { h: '12 חודשים', n: 1, cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
+      ],
+      detail: function (x) {
+        return {
+          id: 'מספר קרן ' + x.id,
+          kpis: [['דמי ניהול', pct(x.fee)], ['מתחילת השנה', pct(x.ytd, 1)], ['12 חודשים', pct(x.y1, 1)]],
+          rows: [['מנהל הקרן', esc(x.manager)], ['סוג קרן', esc(x.type)], ['אפיק השקעה', esc(x.major)], ['סיווג', esc(x.main)],
+            ['חשיפה למניות', esc(x.shares)], ['חשיפה למט״ח', esc(x.fx)],
+            ['דמי נאמן', pct(x.trusteeFee), 1], ['שווי נכסים', ils(x.assets), 1], ['סטיית תקן', x.std == null ? na() : nf2.format(x.std), 1]],
+          foot: (x.asOf ? 'תשואות נכונות ל־' + dmy(x.asOf) + '. ' : 'לקרן אין נתוני תשואה משלה במאי״ה. ') + 'מקור: מאי״ה, הבורסה לניירות ערך בתל אביב.'
+        };
+      }
+    },
+    etf: {
+      title: 'קרנות סל בארה״ב', icon: '#ic-etf', kind: 'קרן סל אמריקאית',
+      sub: 'אלפיים קרנות הסל הגדולות הנסחרות בארה״ב.',
+      placeholder: 'סימבול, שם, מנפיק או תחום. למשל: VOO, Vanguard, מוליכים למחצה',
+      quick: ['S&P 500', 'Nasdaq', 'מוליכים למחצה', 'דיבידנד', 'אג״ח ממשלת ארה״ב', 'זהב'],
+      rec: function (r) { return { id: r[0], name: r[1], issuer: r[2], cat: r[3], fee: r[4], aum: r[5], ytd: r[6], y1: r[7], y3: r[8], dy: r[9] }; },
+      hay: function (x) { return [x.id, x.name, x.issuer, x.cat].join(' '); },
+      filters: [
+        { key: 'issuer', label: 'מנפיק', all: 'כל המנפיקים' },
+        { key: 'cat', label: 'תחום השקעה', all: 'כל התחומים' },
+        { key: 'fee', label: 'דמי ניהול עד', fee: true }
+      ],
+      sorts: [['rel', 'התאמה לחיפוש'], ['name', 'שם'], ['fee', 'דמי ניהול, מהנמוך לגבוה'], ['size', 'נכסים מנוהלים, מהגדול לקטן']],
+      size: function (x) { return x.aum; },
+      cols: [
+        { h: 'קרן', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '<span class="sym">' + esc(x.id) + '</span></strong><span class="sub">' + esc(x.issuer) + '</span></td>'; } },
+        { h: 'תחום', cell: function (x) { return '<td class="wide" data-label="תחום"><span class="soft">' + esc(x.cat) + '</span></td>'; } },
+        { h: 'דמי ניהול', n: 1, cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'מתחילת השנה', n: 1, cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
+        { h: '12 חודשים', n: 1, cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
+      ],
+      detail: function (x) {
+        return {
+          id: 'סימבול ' + x.id,
+          kpis: [['דמי ניהול', pct(x.fee)], ['מתחילת השנה', pct(x.ytd, 1)], ['12 חודשים', pct(x.y1, 1)]],
+          rows: [['מנפיק', esc(x.issuer)], ['תחום השקעה', esc(x.cat)], ['נכסים מנוהלים', usd(x.aum), 1],
+            ['3 שנים, ממוצע שנתי', pct(x.y3, 1), 1], ['תשואת דיבידנד (12 ח׳)', pct(x.dy), 1]],
+          foot: 'תשואות בדולר. הנתונים הם תמונת מצב ממועד העדכון האחרון של המאגר.'
+        };
+      }
+    },
+    gemel: {
+      title: 'גמל, השתלמות ופנסיה', icon: '#ic-gemel', kind: '',
+      sub: 'מסלולי קופות גמל, קרנות השתלמות וקרנות פנסיה, מגמל נט ופנסיה נט.',
+      placeholder: 'שם מסלול, גוף מנהל או מספר מסלול. למשל: מגדל מניות, S&P 500',
+      quick: ['S&P 500', 'מניות', 'עוקב מדדים', 'הלכתי', 'כללי', 'אג״ח'],
+      rec: function (r) { return { id: r[0], name: r[1], company: r[2], product: r[3], track: r[4], open: r[5], fee: r[6], depositFee: r[7], assets: r[8], ytd: r[9], y1: r[10], last: r[11] }; },
+      hay: function (x) { return [x.name, x.id, x.company, x.product, x.track].join(' '); },
+      filters: [
+        { key: 'product', label: 'סוג מוצר', all: 'כל המוצרים' },
+        { key: 'company', label: 'גוף מנהל', all: 'כל הגופים' },
+        { key: 'fee', label: 'דמי ניהול עד', fee: true },
+        { key: 'open', label: 'פתוח לכלל הציבור בלבד', check: true, dflt: true }
+      ],
+      sorts: [['rel', 'התאמה לחיפוש'], ['name', 'שם'], ['fee', 'דמי ניהול, מהנמוך לגבוה'], ['size', 'נכסים, מהגדול לקטן']],
+      size: function (x) { return x.assets; },
+      cols: [
+        { h: 'מסלול', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '</strong><span class="sub">' + esc(x.id) + ' · ' + esc(x.company) + '</span></td>'; } },
+        { h: 'סוג מוצר', cell: function (x) { return '<td class="wide" data-label="סוג מוצר"><span class="soft">' + esc(x.product) + (x.track ? ' · ' + esc(x.track) : '') + '</span></td>'; } },
+        { h: 'דמי ניהול', n: 1, cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'מתחילת השנה', n: 1, cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
+        { h: '12 חודשים', n: 1, cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
+      ],
+      detail: function (x) {
+        return {
+          id: 'מספר מסלול ' + x.id, kind: x.product,
+          kpis: [['דמי ניהול מצבירה', pct(x.fee)], ['מתחילת השנה', pct(x.ytd, 1)], ['12 חודשים', pct(x.y1, 1)]],
+          rows: [['גוף מנהל', esc(x.company)], ['סוג מוצר', esc(x.product)], ['מאפייני מסלול', esc(x.track)],
+            ['דמי ניהול מהפקדה', pct(x.depositFee), 1], ['נכסים', ils(x.assets), 1],
+            ['פתוח לכלל הציבור', x.open ? 'כן' : 'לא']],
+          foot: 'דמי הניהול הם ממוצע מדווח ולא דמי הניהול האישיים של עמית מסוים. נתונים נכונים לחודש ' + ym(x.last) + '. מקור: גמל נט ופנסיה נט, רשות שוק ההון.'
+        };
+      }
+    }
   };
+  var FEE_STEPS = [0.1, 0.25, 0.5, 0.75, 1, 1.5];
   var ORDER = ['funds', 'etf', 'gemel'];
-  // Same key as the main hub, so accepting in one place counts in both.
+  var PAGE = 50;
   var GATE_KEY = 'dt_disclaimer_fund-master';
   var BASE_TITLE = 'מאתר מוצרי השקעה | Doron Tools';
 
   var $ = function (id) { return document.getElementById(id); };
-  var stage = $('stage'), gate = $('gate'), loading = $('loading');
-  var frames = {};
-  var current = null;
+  var state = { tab: null, q: '', f: {}, sort: 'rel', shown: PAGE, list: [] };
+  var saved = {}; // per-tab search state, so switching tabs keeps each search
+  var loaded = {};
 
-  function accepted() { try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return false; } }
-  function markAccepted() { try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) { /* private mode */ } }
+  /* ---------- Data loading (one file per tab, on demand) ---------- */
+  function load(tab, cb) {
+    if (loaded[tab]) return cb();
+    var d = window.FINDER_DATA && window.FINDER_DATA[tab];
+    if (d) return prepare(tab, d, cb);
+    $('count').textContent = 'טוען נתונים…';
+    var s = document.createElement('script');
+    s.src = 'data/' + tab + '.js?v=20261205';
+    s.onload = function () { prepare(tab, window.FINDER_DATA[tab], cb); };
+    s.onerror = function () { $('count').textContent = 'טעינת הנתונים נכשלה. נסו לרענן את הדף.'; };
+    document.head.appendChild(s);
+  }
+  function prepare(tab, d, cb) {
+    var t = TOOLS[tab];
+    var items = d.rows.map(function (r) {
+      var x = t.rec(r);
+      x._h = syn(norm(t.hay(x)));
+      x._hc = x._h.replace(/ /g, '');
+      x._n = syn(norm(x.name));
+      return x;
+    });
+    loaded[tab] = { items: items, meta: d.meta };
+    cb();
+  }
 
-  // One iframe per tool, created on first use and kept alive,
-  // so switching tabs does not reset searches or filters.
-  function frameFor(id) {
-    if (frames[id]) return frames[id];
-    var f = document.createElement('iframe');
-    f.title = TOOLS[id].name;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.setAttribute('allow', 'clipboard-write; fullscreen');
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-storage-access-by-user-activation');
-    f.hidden = true;
-    f.addEventListener('load', function () { if (current === id) loading.hidden = true; });
-    f.src = TOOLS[id].url;
-    stage.appendChild(f);
-    frames[id] = f;
-    return f;
+  /* ---------- Filters UI ---------- */
+  function buildFilters(tab) {
+    var t = TOOLS[tab], items = loaded[tab].items, html = '';
+    t.filters.forEach(function (f) {
+      if (f.check) {
+        html += '<label class="field check"><input type="checkbox" data-f="' + f.key + '"' + (state.f[f.key] ? ' checked' : '') + '><span>' + f.label + '</span></label>';
+        return;
+      }
+      var opts;
+      if (f.fee) {
+        opts = '<option value="">ללא הגבלה</option>' + FEE_STEPS.map(function (v) { return '<option value="' + v + '">' + nf2.format(v) + '%</option>'; }).join('');
+      } else {
+        var counts = {};
+        items.forEach(function (x) { var v = x[f.key]; if (v) counts[v] = (counts[v] || 0) + 1; });
+        opts = '<option value="">' + f.all + '</option>' + Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, 'he'); })
+          .map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + ' (' + counts[v] + ')</option>'; }).join('');
+      }
+      html += '<label class="field"><span>' + f.label + '</span><select data-f="' + f.key + '">' + opts + '</select></label>';
+    });
+    $('filters').innerHTML = html;
+    Array.prototype.forEach.call($('filters').querySelectorAll('[data-f]'), function (el) {
+      var k = el.dataset.f;
+      if (el.type !== 'checkbox') el.value = state.f[k] == null ? '' : state.f[k];
+      el.addEventListener('change', function () {
+        state.f[k] = el.type === 'checkbox' ? el.checked : el.value;
+        state.shown = PAGE; run();
+      });
+    });
+  }
+
+  /* ---------- Search ---------- */
+  function run() {
+    var t = TOOLS[state.tab], items = loaded[state.tab].items;
+    var tk = tokens(state.q), qc = tk.join(''), qs = tk.join(' ');
+    var res = tk.map(tokenRe);
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var x = items[i], ok = true, k;
+      for (k in state.f) {
+        var v = state.f[k];
+        if (v === '' || v == null || v === false) continue;
+        if (k === 'fee') { if (x.fee == null || x.fee > +v) { ok = false; break; } }
+        else if (k === 'open') { if (!x.open) { ok = false; break; } }
+        else if (x[k] !== v) { ok = false; break; }
+      }
+      if (!ok) continue;
+      var score = 0;
+      if (tk.length) {
+        for (var j = 0; j < tk.length; j++) {
+          if (!res[j].test(x._h)) { ok = false; break; }
+          if (res[j].test(x._n)) score += 2;
+        }
+        if (!ok && qc.length > 2 && x._hc.indexOf(qc) !== -1) { ok = true; score = 1; }
+        if (!ok) continue;
+        if (String(x.id).toLowerCase() === qc) score += 100;
+        if (x._n.indexOf(qs) === 0) score += 6;
+        else if (x._n.indexOf(qs) !== -1) score += 3;
+      }
+      x._s = score;
+      out.push(x);
+    }
+    var size = t.size;
+    var by = {
+      rel: function (a, b) { return (b._s - a._s) || ((size(b) || 0) - (size(a) || 0)); },
+      name: function (a, b) { return a.name.localeCompare(b.name, 'he'); },
+      fee: function (a, b) { return (a.fee == null ? 99 : a.fee) - (b.fee == null ? 99 : b.fee); },
+      size: function (a, b) { return (size(b) || 0) - (size(a) || 0); }
+    };
+    out.sort(by[state.sort] || by.rel);
+    state.list = out;
+    render();
+  }
+
+  function render() {
+    var t = TOOLS[state.tab], list = state.list, total = loaded[state.tab].items.length;
+    $('count').innerHTML = nf0.format(list.length) + ' תוצאות' + (list.length !== total ? ' <small>מתוך ' + nf0.format(total) + '</small>' : '');
+    $('tbody').innerHTML = list.slice(0, state.shown).map(function (x, i) {
+      return '<tr data-i="' + i + '" tabindex="0">' + t.cols.map(function (c) { return c.cell(x); }).join('') + '</tr>';
+    }).join('');
+    $('empty').hidden = list.length > 0;
+    $('more').hidden = list.length <= state.shown;
+    $('more').textContent = 'הצג עוד (' + nf0.format(Math.min(PAGE, list.length - state.shown)) + ')';
+    $('qClear').hidden = !state.q;
+    Array.prototype.forEach.call($('quick').children, function (b) { b.classList.toggle('on', norm(b.textContent) === norm(state.q)); });
+  }
+
+  /* ---------- Tabs ---------- */
+  function saveTab() { if (state.tab) saved[state.tab] = { q: state.q, f: Object.assign({}, state.f), sort: state.sort }; }
+
+  function openTab(tab) {
+    if (!TOOLS[tab]) { showLanding(); return; }
+    if (TOOLS[tab].gate && !accepted()) { pendingTab = tab; $('gate').hidden = false; $('gateAccept').focus(); return; }
+    saveTab();
+    var t = TOOLS[tab];
+    state.tab = tab;
+    var s = saved[tab];
+    if (!s) { s = { q: '', f: {}, sort: 'rel' }; t.filters.forEach(function (f) { if (f.dflt) s.f[f.key] = f.dflt; }); }
+    state.q = s.q; state.f = s.f; state.sort = s.sort; state.shown = PAGE;
+
+    document.body.dataset.tab = tab;
+    $('landing').hidden = true; $('work').hidden = false;
+    ORDER.forEach(function (k) { $('tab-' + k).setAttribute('aria-selected', k === tab ? 'true' : 'false'); });
+    $('headIcon').setAttribute('href', t.icon);
+    $('headTitle').textContent = t.title;
+    $('headSub').textContent = t.sub;
+    $('q').placeholder = t.placeholder;
+    $('q').value = state.q;
+    $('quick').innerHTML = t.quick.map(function (q) { return '<button type="button">' + esc(q) + '</button>'; }).join('');
+    $('sort').innerHTML = t.sorts.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('');
+    $('sort').value = state.sort;
+    $('thead').innerHTML = t.cols.map(function (c) { return '<th' + (c.n ? ' class="n"' : '') + '>' + c.h + '</th>'; }).join('');
+    $('filters').innerHTML = ''; $('tbody').innerHTML = ''; $('dataNote').textContent = '';
+    document.title = t.title + ' | ' + BASE_TITLE;
+    if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+    window.scrollTo(0, 0);
+
+    load(tab, function () {
+      if (state.tab !== tab) return;
+      buildFilters(tab);
+      var m = loaded[tab].meta;
+      $('dataNote').textContent = 'מקור הנתונים: ' + m.source + '. ' +
+        (tab === 'gemel' ? 'נתונים לחודש ' + ym(m.updated) : 'עדכון אחרון: ' + dmy(m.updated)) + '.';
+      run();
+    });
   }
 
   function showLanding() {
-    current = null;
-    $('work').hidden = true;
-    $('landing').hidden = false;
+    saveTab();
+    state.tab = null;
+    $('work').hidden = true; $('landing').hidden = false;
     document.title = BASE_TITLE;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
   }
 
-  function show(id) {
-    if (!TOOLS[id]) { showLanding(); return; }
-    current = id;
-    $('landing').hidden = true;
-    $('work').hidden = false;
-    $('work').dataset.id = id;
-    ORDER.forEach(function (k) {
-      $('tab-' + k).setAttribute('aria-selected', k === id ? 'true' : 'false');
-      if (frames[k]) frames[k].hidden = true;
-    });
-    $('externalBtn').href = TOOLS[id].url;
-    document.title = TOOLS[id].name + ' | ' + BASE_TITLE;
-    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  /* ---------- Gate ---------- */
+  var pendingTab = null;
+  function accepted() { try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return false; } }
+  $('gateAccept').addEventListener('click', function () {
+    try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) { /* private mode */ }
+    $('gate').hidden = true; openTab(pendingTab || 'funds');
+  });
+  $('gateBack').addEventListener('click', function () { $('gate').hidden = true; if (!state.tab) showLanding(); });
 
-    if (TOOLS[id].gate && !accepted()) {
-      gate.hidden = false;
-      loading.hidden = true;
-      return;
-    }
-    gate.hidden = true;
-    var isNew = !frames[id];
-    frameFor(id).hidden = false;
-    loading.hidden = !isNew;
+  /* ---------- Drawer ---------- */
+  var lastFocus = null;
+  function openDrawer(x) {
+    var t = TOOLS[state.tab], d = t.detail(x);
+    $('drawer').dataset.id = state.tab;
+    $('dKind').textContent = d.kind || t.kind;
+    $('dTitle').textContent = x.name;
+    $('dId').textContent = d.id;
+    $('dKpis').innerHTML = d.kpis.map(function (k) { return '<div class="kpi"><span>' + k[0] + '</span><b>' + k[1] + '</b></div>'; }).join('');
+    $('dList').innerHTML = d.rows.map(function (r) { return '<div class="kv"><dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="n"' : '') + '>' + (r[1] || na()) + '</dd></div>'; }).join('');
+    $('dFoot').textContent = d.foot;
+    lastFocus = document.activeElement;
+    $('scrim').hidden = false; $('drawer').hidden = false;
+    requestAnimationFrame(function () { $('scrim').classList.add('open'); $('drawer').classList.add('open'); $('dClose').focus(); });
   }
+  function closeDrawer() {
+    $('scrim').classList.remove('open'); $('drawer').classList.remove('open');
+    setTimeout(function () { $('scrim').hidden = true; $('drawer').hidden = true; }, 220);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('dClose').addEventListener('click', closeDrawer);
+  $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('drawer').hidden) closeDrawer(); });
 
+  /* ---------- Events ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.card, .seg button'), function (b) {
-    b.addEventListener('click', function () { show(b.dataset.id); });
+    b.addEventListener('click', function () { openTab(b.dataset.id); });
   });
   $('toLanding').addEventListener('click', showLanding);
-  $('gateBack').addEventListener('click', showLanding);
-  $('gateAccept').addEventListener('click', function () { markAccepted(); show('funds'); });
-
-  // Arrow keys move between tabs (RTL aware).
+  var timer = null;
+  $('q').addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { state.q = $('q').value.trim(); state.shown = PAGE; run(); }, 120);
+  });
+  $('qClear').addEventListener('click', function () { $('q').value = ''; state.q = ''; state.shown = PAGE; run(); $('q').focus(); });
+  $('quick').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var same = norm(b.textContent) === norm(state.q);
+    state.q = same ? '' : b.textContent; $('q').value = state.q; state.shown = PAGE; run();
+  });
+  $('sort').addEventListener('change', function () { state.sort = this.value; state.shown = PAGE; run(); });
+  $('reset').addEventListener('click', function () {
+    var t = TOOLS[state.tab];
+    state.q = ''; state.f = {}; state.sort = 'rel'; state.shown = PAGE;
+    t.filters.forEach(function (f) { if (f.dflt) state.f[f.key] = f.dflt; });
+    $('q').value = ''; $('sort').value = 'rel'; buildFilters(state.tab); run();
+  });
+  $('more').addEventListener('click', function () { state.shown += PAGE; render(); });
+  $('tbody').addEventListener('click', function (e) { var tr = e.target.closest('tr'); if (tr) openDrawer(state.list[+tr.dataset.i]); });
+  $('tbody').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var tr = e.target.closest('tr'); if (tr) openDrawer(state.list[+tr.dataset.i]); } });
   document.querySelector('.seg').addEventListener('keydown', function (e) {
-    var i = ORDER.indexOf(current);
+    var i = ORDER.indexOf(state.tab);
     if (e.key === 'ArrowLeft') i = (i + 1) % ORDER.length;
     else if (e.key === 'ArrowRight') i = (i + ORDER.length - 1) % ORDER.length;
     else return;
-    e.preventDefault();
-    show(ORDER[i]);
-    $('tab-' + ORDER[i]).focus();
+    e.preventDefault(); openTab(ORDER[i]); $('tab-' + ORDER[i]).focus();
   });
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h !== (state.tab || '')) openTab(h); });
 
-  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
-  show(location.hash.slice(1));
+  var h = location.hash.slice(1);
+  if (TOOLS[h]) openTab(h);
 })();
 </script>
 </body>
