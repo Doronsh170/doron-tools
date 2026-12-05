@@ -1,0 +1,85 @@
+# Refreshes the data behind doron-tools.com/finder from the three source tools.
+# The source repositories are only read, never changed.
+#
+# Runs every night, and on demand from the Actions tab ("Run workflow").
+# Needs one repository secret: FINDER_SOURCES_TOKEN, a GitHub token with
+# read-only "Contents" access to Fund-master-doron and US-ETF (both private).
+name: Refresh finder data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 21:23 UTC, after Fund-master's evening MAYA refresh.
+    - cron: '23 21 * * 0-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-finder
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the access token
+        env:
+          TOKEN: ${{ secrets.FINDER_SOURCES_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::חסר הסוד FINDER_SOURCES_TOKEN. יש להוסיף אותו ב-Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Read Fund-master data
+        uses: actions/checkout@v4
+        with:
+          repository: Doronsh170/Fund-master-doron
+          token: ${{ secrets.FINDER_SOURCES_TOKEN }}
+          path: _src/fund
+          sparse-checkout: |
+            maya-catalog-data.js
+            maya-performance-data.js
+            maya-performance
+          sparse-checkout-cone-mode: false
+
+      - name: Read US ETF data
+        uses: actions/checkout@v4
+        with:
+          repository: Doronsh170/US-ETF
+          token: ${{ secrets.FINDER_SOURCES_TOKEN }}
+          path: _src/etf
+          sparse-checkout: |
+            US_ETF_Market_Atlas.html
+          sparse-checkout-cone-mode: false
+
+      - name: Read Gemel Pro data
+        uses: actions/checkout@v4
+        with:
+          repository: Doronsh170/Gemel-Pro
+          path: _src/gemel
+          sparse-checkout: |
+            index.html
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build finder data
+        run: node finder/tools/build-data.mjs _src/fund _src/etf _src/gemel
+
+      - name: Publish if anything changed
+        run: |
+          if git diff --quiet -- finder/data; then
+            echo "אין שינוי בנתונים."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add finder/data
+          git commit -m "Refresh finder data"
+          git push
