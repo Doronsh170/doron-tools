@@ -224,7 +224,23 @@
   .sort select option { background: var(--menu); }
   .reset { appearance: none; border: 0; background: none; color: var(--c); font-size: 13px; font-weight: 500; cursor: pointer; padding: 4px; white-space: nowrap; }
 
-  .table-wrap { overflow: hidden; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: border-color .15s, background .15s; }
+  .item:hover { border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+  .item.open { border-color: color-mix(in srgb, var(--c) 50%, transparent); background: var(--panel-2); }
+  .item-head { appearance: none; border: 0; background: none; cursor: pointer; width: 100%; text-align: right; display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+  .item-title { flex: 1; min-width: 0; }
+  .item-title strong { display: block; font-weight: 500; font-size: 15px; line-height: 1.4; }
+  .item-title .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .item-title .sym { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11.5px; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); padding: 0 6px; border-radius: 6px; margin-inline-start: 8px; direction: ltr; }
+  .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s ease, color .15s; }
+  .item.open .chev { transform: rotate(180deg); color: var(--c); }
+  .item-body { padding: 0 18px 18px; border-top: 1px solid var(--line-2); }
+  .item-body .kpis { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 14px; }
+  .kpi b.txt { font-family: 'Rubik', 'Heebo', sans-serif; font-size: 14px; font-weight: 500; direction: rtl; }
+  .kpi .soft { color: var(--text); font-size: 14px; }
+  .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin-top: 6px; }
+  .item-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; }
   thead th { text-align: right; background: rgba(255,255,255,.025); border-bottom: 1px solid var(--line); white-space: nowrap; padding: 0; }
   thead th.n, td.n { text-align: left; }
@@ -313,7 +329,10 @@
     .updated { order: 3; margin-inline-start: 0; }
     .sort { flex-wrap: wrap; width: 100%; }
     .sort select { flex: 1; min-width: 0; }
-    .table-wrap { background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .kv-grid { grid-template-columns: 1fr; }
+    .item-head { padding: 13px 14px; }
+    .item-body { padding: 0 14px 14px; }
+    .item-body .kpis { grid-template-columns: repeat(2, 1fr); }
     thead { display: none; }
     table, tbody, td { display: block; width: 100%; }
     tbody tr { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -338,6 +357,7 @@
   <symbol id="ic-gemel" viewBox="0 0 24 24"><path d="M12 20.5c-4.4 0-8-2.9-8-6.8C4 9 8.4 6.2 12 3.5c3.6 2.7 8 5.5 8 10.2 0 3.9-3.6 6.8-8 6.8z"/><path d="M12 20.5v-8M12 15.5l3-3M12 13.5l-2.5-2.5"/></symbol>
   <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
 </svg>
 
@@ -410,13 +430,8 @@
         <select id="sort"></select>
       </div>
     </div>
-    <div class="panel table-wrap">
-      <table>
-        <thead><tr id="thead"></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div class="empty" id="empty" hidden>לא נמצאו תוצאות. נסו מילה אחרת או הסירו חלק מהסינונים.</div>
-    </div>
+    <div class="list" id="list"></div>
+    <div class="panel empty" id="empty" hidden>לא נמצאו תוצאות. נסו מילה אחרת או הסירו חלק מהסינונים.</div>
     <button type="button" class="more" id="more" hidden>הצג עוד</button>
     <p class="data-note" id="dataNote"></p>
     <p class="note">דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים. תשואות עבר אינן מבטיחות תשואות בעתיד. ט.ל.ח.</p>
@@ -734,24 +749,41 @@
     render();
   }
 
-  function renderHead() {
-    var t = TOOLS[state.tab], p = state.sort.split(':');
-    $('thead').innerHTML = t.cols.map(function (c) {
-      var on = p[0] === c.k, dir = on ? p[1] : '';
-      var arrow = on ? (dir === 'asc' ? '▲' : '▼') : '↕';
-      return '<th' + (c.n ? ' class="n"' : '') + ' aria-sort="' + (on ? (dir === 'asc' ? 'ascending' : 'descending') : 'none') + '">' +
-        '<button type="button" class="th-sort' + (on ? ' on' : '') + '" data-k="' + c.k + '" data-d="' + (c.d || 'asc') + '">' + c.h + '<span class="arr" aria-hidden="true">' + arrow + '</span></button></th>';
+  // Inner HTML of a column cell, without its <td> wrapper.
+  function cellValue(c, x) { return c.cell(x).replace(/^<td[^>]*>|<\/td>$/g, ''); }
+
+  // Collapsed: name only. Expanded (built on first open): the column values and the full details.
+  function itemBody(x) {
+    var t = TOOLS[state.tab], d = t.detail(x);
+    var tiles = t.cols.slice(1).map(function (c) {
+      return '<div class="kpi' + (c.n ? '' : ' wide') + '"><span>' + c.h + '</span><b' + (c.n ? '' : ' class="txt"') + '>' + cellValue(c, x) + '</b></div>';
     }).join('');
-    var opt = $('sort').querySelector('option[value="' + state.sort + '"]');
-    $('sort').value = opt ? state.sort : 'custom';
+    var shown = t.cols.map(function (c) { return c.h; });
+    // Skip detail rows that repeat a value already shown in the tiles above ("אפיק" / "אפיק השקעה" and the like).
+    var SAME = { 'אפיק השקעה': 'אפיק', 'תחום השקעה': 'תחום', 'נכסים': 'היקף נכסים', 'תשואה 3 שנים (מצטבר)': '3 שנים (מצטבר)' };
+    var dup = function (label) { return shown.indexOf(label) !== -1 || shown.indexOf(SAME[label]) !== -1; };
+    var rows = d.rows.filter(function (r) { return !dup(r[0]); }).map(function (r) {
+      return '<div class="kv"><dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="n"' : '') + '>' + (r[1] || na()) + '</dd></div>';
+    }).join('');
+    return '<div class="kpis">' + tiles + '</div><dl class="kv-grid">' + rows + '</dl><p class="item-foot">' + esc(d.foot) + '</p>';
   }
 
   function render() {
     var t = TOOLS[state.tab], list = state.list, total = loaded[state.tab].items.length;
-    renderHead();
+    var opt = $('sort').querySelector('option[value="' + state.sort + '"]');
+    $('sort').value = opt ? state.sort : 'custom';
     $('count').innerHTML = nf0.format(list.length) + ' תוצאות' + (list.length !== total ? ' <small>מתוך ' + nf0.format(total) + '</small>' : '');
-    $('tbody').innerHTML = list.slice(0, state.shown).map(function (x, i) {
-      return '<tr data-i="' + i + '" tabindex="0">' + t.cols.map(function (c) { return c.cell(x); }).join('') + '</tr>';
+    $('list').innerHTML = list.slice(0, state.shown).map(function (x, i) {
+      var who = esc(x.manager || x.issuer || x.company || '');
+      var sub = state.tab === 'etf' ? who : t.detail(x).id + ' · ' + who;
+      return '<div class="item" data-i="' + i + '">' +
+        '<button type="button" class="item-head" aria-expanded="false" aria-controls="ib' + i + '">' +
+          '<span class="item-title"><strong>' + esc(x.name) + (state.tab === 'etf' ? '<span class="sym">' + esc(x.id) + '</span>' : '') + '</strong>' +
+          '<span class="sub">' + sub + '</span></span>' +
+          '<svg class="i chev" aria-hidden="true"><use href="#ic-chev"></use></svg>' +
+        '</button>' +
+        '<div class="item-body" id="ib' + i + '" hidden></div>' +
+      '</div>';
     }).join('');
     $('empty').hidden = list.length > 0;
     $('more').hidden = list.length <= state.shown;
@@ -786,7 +818,7 @@
       .concat(tab === 'gemel' ? [['y3:desc', 'תשואת 3 שנים, מהגבוהה לנמוכה']] : []).concat([
       ['size:desc', t.sizeLabel + ', מהגדול לקטן'], ['custom', 'לפי עמודה']])
       .map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === 'custom' ? ' hidden' : '') + '>' + s[1] + '</option>'; }).join('');
-    $('filters').innerHTML = ''; $('tbody').innerHTML = ''; $('dataNote').textContent = ''; $('updated').hidden = true;
+    $('filters').innerHTML = ''; $('list').innerHTML = ''; $('dataNote').textContent = ''; $('updated').hidden = true;
     document.title = t.title + ' | ' + BASE_TITLE;
     if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
     window.scrollTo(0, 0);
@@ -866,12 +898,6 @@
     state.q = same ? '' : b.textContent; $('q').value = state.q; state.shown = PAGE; run();
   });
   $('sort').addEventListener('change', function () { if (this.value === 'custom') return; state.sort = this.value; state.shown = PAGE; run(); });
-  $('thead').addEventListener('click', function (e) {
-    var b = e.target.closest('.th-sort'); if (!b) return;
-    var p = state.sort.split(':');
-    state.sort = b.dataset.k + ':' + (p[0] === b.dataset.k ? (p[1] === 'asc' ? 'desc' : 'asc') : b.dataset.d);
-    state.shown = PAGE; run();
-  });
   $('reset').addEventListener('click', function () {
     var t = TOOLS[state.tab];
     state.q = ''; state.f = {}; state.sort = 'rel'; state.shown = PAGE;
@@ -879,8 +905,15 @@
     $('q').value = ''; $('sort').value = 'rel'; buildFilters(state.tab); run();
   });
   $('more').addEventListener('click', function () { state.shown += PAGE; render(); });
-  $('tbody').addEventListener('click', function (e) { var tr = e.target.closest('tr'); if (tr) openDrawer(state.list[+tr.dataset.i]); });
-  $('tbody').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var tr = e.target.closest('tr'); if (tr) openDrawer(state.list[+tr.dataset.i]); } });
+  $('list').addEventListener('click', function (e) {
+    var h = e.target.closest('.item-head'); if (!h) return;
+    var item = h.parentNode, body = item.querySelector('.item-body');
+    var open = h.getAttribute('aria-expanded') !== 'true';
+    if (open && !body.innerHTML) body.innerHTML = itemBody(state.list[+item.dataset.i]);
+    h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    body.hidden = !open;
+    item.classList.toggle('open', open);
+  });
   document.querySelector('.seg').addEventListener('keydown', function (e) {
     var i = ORDER.indexOf(state.tab);
     if (e.key === 'ArrowLeft') i = (i + 1) % ORDER.length;
