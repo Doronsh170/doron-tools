@@ -95,6 +95,8 @@
   .search-head .card-icon { margin: 0; width: 46px; height: 46px; border-radius: 13px; }
   .search-head h2 { margin: 0; font-size: clamp(19px, 2vw, 23px); }
   .search-head p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+  .updated { margin-inline-start: auto; align-self: flex-start; white-space: nowrap; font-size: 12.5px; font-weight: 600; color: var(--c); background: var(--tint); border-radius: 999px; padding: 6px 12px; }
+  .updated[hidden] { display: none; }
   .q-row { position: relative; }
   .q-row svg.i { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); color: var(--muted); width: 22px; height: 22px; pointer-events: none; }
   #q { width: 100%; height: 54px; padding: 0 50px 0 46px; border: 1.5px solid var(--line); border-radius: 14px; background: #fbfcfd; font-size: 16.5px; transition: border-color .15s, box-shadow .15s, background .15s; }
@@ -207,6 +209,10 @@
     .seg button { flex: 1; justify-content: center; padding: 8px 4px; font-size: 13px; }
     .seg button svg.i { display: none; }
     .search-head p { display: none; }
+    .search-head { flex-wrap: wrap; }
+    .updated { order: 3; margin-inline-start: 0; }
+    .sort { flex-wrap: wrap; width: 100%; }
+    .sort select { flex: 1; min-width: 0; }
     .table-wrap { background: transparent; border: 0; box-shadow: none; }
     thead { display: none; }
     table, tbody, td { display: block; width: 100%; }
@@ -283,6 +289,7 @@
       <div class="search-head">
         <span class="card-icon" aria-hidden="true"><svg class="i"><use id="headIcon" href="#ic-funds"></use></svg></span>
         <div><h2 id="headTitle"></h2><p id="headSub"></p></div>
+        <span class="updated" id="updated" hidden></span>
       </div>
       <div class="q-row">
         <svg class="i" aria-hidden="true"><use href="#ic-search"></use></svg>
@@ -361,15 +368,17 @@
     else if (signed && v > 0) s = '+' + s;
     return v < 0 && signed ? '<span class="neg">' + s + '</span>' : s;
   }
+  // Amounts mix numbers and Hebrew words, so they are isolated as RTL text inside LTR number cells.
+  function amt(s) { return '<bdi dir="rtl" class="amt">' + s + '</bdi>'; }
   function ils(m) { // millions of NIS
     if (m == null) return na();
-    return m >= 1000 ? nf1.format(m / 1000) + ' מיליארד ₪' : nf0.format(m) + ' מיליון ₪';
+    return amt(m >= 1000 ? nf1.format(m / 1000) + ' מיליארד ש״ח' : nf0.format(m) + ' מיליון ש״ח');
   }
   function usd(v) {
     if (v == null) return na();
-    if (v >= 1e12) return '$' + nf2.format(v / 1e12) + ' טריליון';
-    if (v >= 1e9) return '$' + nf1.format(v / 1e9) + ' מיליארד';
-    return '$' + nf0.format(v / 1e6) + ' מיליון';
+    if (v >= 1e12) return amt(nf2.format(v / 1e12) + ' טריליון דולר');
+    if (v >= 1e9) return amt(nf1.format(v / 1e9) + ' מיליארד דולר');
+    return amt(nf0.format(v / 1e6) + ' מיליון דולר');
   }
   function ym(s) { return s && s.length === 6 ? s.slice(4) + '/' + s.slice(0, 4) : (s || ''); }
   function dmy(s) { if (!s) return ''; var d = String(s).slice(0, 10).split('-'); return d.length === 3 ? d[2] + '.' + d[1] + '.' + d[0] : s; }
@@ -661,7 +670,7 @@
       ['ytd:desc', 'תשואה מתחילת השנה, מהגבוהה לנמוכה'], ['y1:desc', 'תשואת 12 חודשים, מהגבוהה לנמוכה'],
       ['size:desc', t.sizeLabel + ', מהגדול לקטן'], ['custom', 'לפי עמודה']]
       .map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === 'custom' ? ' hidden' : '') + '>' + s[1] + '</option>'; }).join('');
-    $('filters').innerHTML = ''; $('tbody').innerHTML = ''; $('dataNote').textContent = '';
+    $('filters').innerHTML = ''; $('tbody').innerHTML = ''; $('dataNote').textContent = ''; $('updated').hidden = true;
     document.title = t.title + ' | ' + BASE_TITLE;
     if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
     window.scrollTo(0, 0);
@@ -670,8 +679,12 @@
       if (state.tab !== tab) return;
       buildFilters(tab);
       var m = loaded[tab].meta;
-      $('dataNote').textContent = 'מקור הנתונים: ' + m.source + '. ' +
-        (tab === 'gemel' ? 'נתונים לחודש ' + ym(m.updated) : 'עדכון אחרון: ' + dmy(m.updated)) + '.';
+      var when = tab === 'gemel' ? 'נתונים לחודש ' + ym(m.updated) : 'נתונים מעודכנים ל־' + dmy(m.updated);
+      $('updated').textContent = when;
+      $('updated').hidden = false;
+      $('dataNote').textContent = 'מקור הנתונים: ' + m.source + '. ' + when + '.' +
+        (tab === 'funds' ? ' תשואות לפי מאי״ה, נכונות ליום המסחר האחרון שפורסם לכל קרן.' : '') +
+        (tab === 'etf' ? ' המאגר הוא תמונת מצב ומתעדכן ידנית.' : '');
       run();
     });
   }
