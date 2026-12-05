@@ -225,6 +225,18 @@
   .reset { appearance: none; border: 0; background: none; color: var(--c); font-size: 13px; font-weight: 500; cursor: pointer; padding: 4px; white-space: nowrap; }
 
   .table-wrap { overflow: hidden; }
+  .chev-cell { width: 44px; padding: 0 12px 0 8px !important; text-align: left; }
+  .chev { width: 18px; height: 18px; color: var(--muted); transition: transform .2s ease, color .15s; vertical-align: middle; }
+  tr.row.open { background: color-mix(in srgb, var(--c) 8%, transparent); }
+  tr.row.open .chev { transform: rotate(180deg); color: var(--c); }
+  tr.detail { cursor: default; background: color-mix(in srgb, var(--c) 4%, transparent); }
+  tr.detail:hover { background: color-mix(in srgb, var(--c) 4%, transparent); }
+  tbody tr.detail td { border-top: 0; padding: 4px 20px 18px; }
+  .detail-in .kpis { display: none; }
+  .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .item-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+  .kpi b.txt { font-family: 'Rubik', 'Heebo', sans-serif; font-size: 14px; font-weight: 500; direction: rtl; }
+  .kpi .soft { color: var(--text); font-size: 14px; }
   table { width: 100%; border-collapse: collapse; }
   thead th { text-align: right; background: rgba(255,255,255,.025); border-bottom: 1px solid var(--line); white-space: nowrap; padding: 0; }
   thead th.n, td.n { text-align: left; }
@@ -324,6 +336,16 @@
     td.n { text-align: right; }
     td[data-label]::before { content: attr(data-label); display: block; font-family: 'Rubik', 'Heebo', sans-serif; font-size: 11px; color: var(--muted); direction: rtl; margin-bottom: 2px; }
     td.wide[data-label]::before { display: none; }
+    tbody tr.row { position: relative; padding-left: 44px; }
+    tbody tr.row td:not(.name):not(.m-keep):not(.chev-cell) { display: none; }
+    tbody tr.row td.name { padding-bottom: 8px; border-bottom: 1px solid var(--line-2); }
+    tbody tr.row .chev-cell { position: absolute; left: 6px; top: 16px; width: auto; padding: 0 !important; }
+    tbody tr.row.open { border-color: color-mix(in srgb, var(--c) 50%, transparent); border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0; border-bottom-color: transparent; }
+    tbody tr.detail { display: block; background: var(--panel); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); border-top: 0; border-radius: 0 0 16px 16px; margin-bottom: 10px; }
+    tbody tr.detail[hidden] { display: none; }
+    tbody tr.detail td { padding: 0 14px 14px; }
+    .detail-in .kpis { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 4px; }
+    .kv-grid { grid-template-columns: 1fr; }
     .kv { grid-template-columns: 120px 1fr; }
     .drawer { top: auto; width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; border: 1px solid var(--line); transform: translateY(100%); }
   }
@@ -338,6 +360,7 @@
   <symbol id="ic-gemel" viewBox="0 0 24 24"><path d="M12 20.5c-4.4 0-8-2.9-8-6.8C4 9 8.4 6.2 12 3.5c3.6 2.7 8 5.5 8 10.2 0 3.9-3.6 6.8-8 6.8z"/><path d="M12 20.5v-8M12 15.5l3-3M12 13.5l-2.5-2.5"/></symbol>
   <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
 </svg>
 
@@ -521,10 +544,10 @@
       cols: [
         { h: 'קרן', k: 'name', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '</strong><span class="sub">' + esc(x.id) + ' · ' + esc(x.manager) + '</span></td>'; } },
         { h: 'אפיק', k: 'major', cell: function (x) { return '<td class="wide" data-label="אפיק"><span class="soft">' + esc(x.major || '') + '</span></td>'; } },
-        { h: 'דמי ניהול', n: 1, k: 'fee', cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'דמי ניהול', n: 1, k: 'fee', m: 1, cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
         { h: 'שווי נכסים', n: 1, k: 'size', d: 'desc', cell: function (x) { return '<td class="n" data-label="שווי נכסים">' + ils(x.assets) + '</td>'; } },
         { h: 'מתחילת השנה', n: 1, k: 'ytd', d: 'desc', cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
-        { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
+        { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', m: 1, cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
       ],
       detail: function (x) {
         return {
@@ -554,10 +577,10 @@
       cols: [
         { h: 'קרן', k: 'name', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '<span class="sym">' + esc(x.id) + '</span></strong><span class="sub">' + esc(x.issuer) + '</span></td>'; } },
         { h: 'תחום', k: 'cat', cell: function (x) { return '<td class="wide" data-label="תחום"><span class="soft">' + esc(x.cat) + '</span></td>'; } },
-        { h: 'דמי ניהול', n: 1, k: 'fee', cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'דמי ניהול', n: 1, k: 'fee', m: 1, cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
         { h: 'נכסים מנוהלים', n: 1, k: 'size', d: 'desc', cell: function (x) { return '<td class="n" data-label="נכסים מנוהלים">' + usd(x.aum) + '</td>'; } },
         { h: 'מתחילת השנה', n: 1, k: 'ytd', d: 'desc', cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
-        { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
+        { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', m: 1, cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } }
       ],
       detail: function (x) {
         return {
@@ -588,10 +611,10 @@
       cols: [
         { h: 'מסלול', k: 'name', cell: function (x) { return '<td class="name"><strong>' + esc(x.name) + '</strong><span class="sub">' + esc(x.id) + ' · ' + esc(x.company) + '</span></td>'; } },
         { h: 'סוג מוצר', k: 'product', cell: function (x) { return '<td class="wide" data-label="סוג מוצר"><span class="soft">' + esc(x.product) + (x.track ? ' · ' + esc(x.track) : '') + '</span></td>'; } },
-        { h: 'דמי ניהול', n: 1, k: 'fee', cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
+        { h: 'דמי ניהול', n: 1, k: 'fee', m: 1, cell: function (x) { return '<td class="n" data-label="דמי ניהול">' + pct(x.fee) + '</td>'; } },
         { h: 'היקף נכסים', n: 1, k: 'size', d: 'desc', cell: function (x) { return '<td class="n" data-label="היקף נכסים">' + ils(x.assets) + '</td>'; } },
         { h: 'מתחילת השנה', n: 1, k: 'ytd', d: 'desc', cell: function (x) { return '<td class="n" data-label="מתחילת השנה">' + pct(x.ytd, 1) + '</td>'; } },
-        { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } },
+        { h: '12 חודשים', n: 1, k: 'y1', d: 'desc', m: 1, cell: function (x) { return '<td class="n" data-label="12 חודשים">' + pct(x.y1, 1) + '</td>'; } },
         { h: '3 שנים (מצטבר)', n: 1, k: 'y3', d: 'desc', cell: function (x) { return '<td class="n" data-label="3 שנים (מצטבר)">' + pct(x.y3, 1) + '</td>'; } }
       ],
       detail: function (x) {
@@ -741,17 +764,40 @@
       var arrow = on ? (dir === 'asc' ? '▲' : '▼') : '↕';
       return '<th' + (c.n ? ' class="n"' : '') + ' aria-sort="' + (on ? (dir === 'asc' ? 'ascending' : 'descending') : 'none') + '">' +
         '<button type="button" class="th-sort' + (on ? ' on' : '') + '" data-k="' + c.k + '" data-d="' + (c.d || 'asc') + '">' + c.h + '<span class="arr" aria-hidden="true">' + arrow + '</span></button></th>';
-    }).join('');
+    }).join('') + '<th class="chev-cell" aria-label="פרטים"></th>';
     var opt = $('sort').querySelector('option[value="' + state.sort + '"]');
     $('sort').value = opt ? state.sort : 'custom';
+  }
+
+  // Inner HTML of a column cell, without its <td> wrapper.
+  function cellValue(c, x) { return c.cell(x).replace(/^<td[^>]*>|<\/td>$/g, ''); }
+
+  // Details shown under a row when it is opened. The tiles repeat the columns and are shown on mobile only,
+  // where the collapsed card keeps just the name, the fee and the 12-month return.
+  function itemBody(x) {
+    var t = TOOLS[state.tab], d = t.detail(x);
+    var tiles = t.cols.slice(1).map(function (c) {
+      return '<div class="kpi' + (c.n ? '' : ' wide') + '"><span>' + c.h + '</span><b' + (c.n ? '' : ' class="txt"') + '>' + cellValue(c, x) + '</b></div>';
+    }).join('');
+    var shown = t.cols.map(function (c) { return c.h; });
+    var SAME = { 'אפיק השקעה': 'אפיק', 'תחום השקעה': 'תחום', 'נכסים': 'היקף נכסים', 'תשואה 3 שנים (מצטבר)': '3 שנים (מצטבר)' };
+    var dup = function (label) { return shown.indexOf(label) !== -1 || shown.indexOf(SAME[label]) !== -1; };
+    var rows = d.rows.filter(function (r) { return !dup(r[0]); }).map(function (r) {
+      return '<div class="kv"><dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="n"' : '') + '>' + (r[1] || na()) + '</dd></div>';
+    }).join('');
+    return '<div class="kpis">' + tiles + '</div><dl class="kv-grid">' + rows + '</dl><p class="item-foot">' + esc(d.foot) + '</p>';
   }
 
   function render() {
     var t = TOOLS[state.tab], list = state.list, total = loaded[state.tab].items.length;
     renderHead();
     $('count').innerHTML = nf0.format(list.length) + ' תוצאות' + (list.length !== total ? ' <small>מתוך ' + nf0.format(total) + '</small>' : '');
+    var span = t.cols.length + 1;
     $('tbody').innerHTML = list.slice(0, state.shown).map(function (x, i) {
-      return '<tr data-i="' + i + '" tabindex="0">' + t.cols.map(function (c) { return c.cell(x); }).join('') + '</tr>';
+      var cells = t.cols.map(function (c) { var h = c.cell(x); return c.m ? h.replace('<td class="', '<td class="m-keep ') : h; }).join('');
+      return '<tr class="row" data-i="' + i + '" tabindex="0" aria-expanded="false">' + cells +
+        '<td class="chev-cell"><svg class="i chev" aria-hidden="true"><use href="#ic-chev"></use></svg></td></tr>' +
+        '<tr class="detail" hidden><td colspan="' + span + '"></td></tr>';
     }).join('');
     $('empty').hidden = list.length > 0;
     $('more').hidden = list.length <= state.shown;
@@ -879,8 +925,16 @@
     $('q').value = ''; $('sort').value = 'rel'; buildFilters(state.tab); run();
   });
   $('more').addEventListener('click', function () { state.shown += PAGE; render(); });
-  $('tbody').addEventListener('click', function (e) { var tr = e.target.closest('tr'); if (tr) openDrawer(state.list[+tr.dataset.i]); });
-  $('tbody').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var tr = e.target.closest('tr'); if (tr) openDrawer(state.list[+tr.dataset.i]); } });
+  function toggleRow(tr) {
+    var det = tr.nextElementSibling, cell = det.firstElementChild;
+    var open = tr.getAttribute('aria-expanded') !== 'true';
+    if (open && !cell.innerHTML) cell.innerHTML = '<div class="detail-in">' + itemBody(state.list[+tr.dataset.i]) + '</div>';
+    tr.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tr.classList.toggle('open', open);
+    det.hidden = !open;
+  }
+  $('tbody').addEventListener('click', function (e) { var tr = e.target.closest('tr.row'); if (tr) toggleRow(tr); });
+  $('tbody').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var tr = e.target.closest('tr.row'); if (tr) { e.preventDefault(); toggleRow(tr); } } });
   document.querySelector('.seg').addEventListener('keydown', function (e) {
     var i = ORDER.indexOf(state.tab);
     if (e.key === 'ArrowLeft') i = (i + 1) % ORDER.length;
