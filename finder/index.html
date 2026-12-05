@@ -108,11 +108,12 @@
   .quick button { appearance: none; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--text-2); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 999px; transition: border-color .15s, color .15s, background .15s; }
   .quick button:hover { border-color: var(--c); color: var(--c); }
   .quick button.on { background: var(--tint); border-color: var(--c); color: var(--c); font-weight: 600; }
-  .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); }
   .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .field span { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
   .field select { height: 42px; border: 1px solid var(--line); border-radius: 11px; background: #fff; padding: 0 12px; font-size: 14px; min-width: 0; cursor: pointer; }
   .field select:focus { outline: none; border-color: var(--c); }
+  .field select:disabled { background: #f4f6f9; color: var(--muted); cursor: not-allowed; }
   .check { flex-direction: row; align-items: center; gap: 8px; align-self: end; height: 42px; cursor: pointer; }
   .check input { width: 18px; height: 18px; accent-color: var(--c); }
   .check span { font-weight: 500; font-size: 13.5px; }
@@ -476,6 +477,7 @@
       hay: function (x) { return [x.name, x.id, x.company, x.product, x.track].join(' '); },
       filters: [
         { key: 'product', label: 'סוג מוצר', all: 'כל המוצרים' },
+        { key: 'track', label: 'סוג מסלול', all: 'כל סוגי המסלולים', dep: 'product', needDep: 'יש לבחור קודם סוג מוצר' },
         { key: 'company', label: 'גוף מנהל', all: 'כל הגופים' },
         { key: 'fee', label: 'דמי ניהול עד', fee: true },
         { key: 'open', label: 'פתוח לכלל הציבור בלבד', check: true, dflt: true }
@@ -494,7 +496,7 @@
         return {
           id: 'מספר מסלול ' + x.id, kind: x.product,
           kpis: [['דמי ניהול מצבירה', pct(x.fee)], ['מתחילת השנה', pct(x.ytd, 1)], ['12 חודשים', pct(x.y1, 1)]],
-          rows: [['גוף מנהל', esc(x.company)], ['סוג מוצר', esc(x.product)], ['מאפייני מסלול', esc(x.track)],
+          rows: [['גוף מנהל', esc(x.company)], ['סוג מוצר', esc(x.product)], ['סוג מסלול', esc(x.track)],
             ['דמי ניהול מהפקדה', pct(x.depositFee), 1], ['נכסים', ils(x.assets), 1],
             ['פתוח לכלל הציבור', x.open ? 'כן' : 'לא']],
           foot: 'דמי הניהול הם ממוצע מדווח ולא דמי הניהול האישיים של עמית מסוים. נתונים נכונים לחודש ' + ym(x.last) + '. מקור: גמל נט ופנסיה נט, רשות שוק ההון.'
@@ -550,8 +552,18 @@
       if (f.fee) {
         opts = '<option value="">ללא הגבלה</option>' + FEE_STEPS.map(function (v) { return '<option value="' + v + '">' + nf2.format(v) + '%</option>'; }).join('');
       } else {
+        // A dependent filter (track type) lists only the values that exist for the chosen parent (product).
+        var parent = f.dep ? state.f[f.dep] : null;
+        if (f.dep && !parent) {
+          html += '<label class="field"><span>' + f.label + '</span><select data-f="' + f.key + '" disabled><option value="">' + f.needDep + '</option></select></label>';
+          return;
+        }
         var counts = {};
-        items.forEach(function (x) { var v = x[f.key]; if (v) counts[v] = (counts[v] || 0) + 1; });
+        items.forEach(function (x) {
+          if (parent && x[f.dep] !== parent) return;
+          if (state.f.open && !x.open) return; // counts follow the "open to the public" switch
+          var v = x[f.key]; if (v) counts[v] = (counts[v] || 0) + 1;
+        });
         opts = '<option value="">' + f.all + '</option>' + Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, 'he'); })
           .map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + ' (' + counts[v] + ')</option>'; }).join('');
       }
@@ -563,6 +575,10 @@
       if (el.type !== 'checkbox') el.value = state.f[k] == null ? '' : state.f[k];
       el.addEventListener('change', function () {
         state.f[k] = el.type === 'checkbox' ? el.checked : el.value;
+        // Changing the parent resets and refreshes its dependent filters.
+        var deps = TOOLS[tab].filters.filter(function (f) { return f.dep === k; });
+        if (deps.length) { deps.forEach(function (f) { state.f[f.key] = ''; }); buildFilters(tab); }
+        else if (el.type === 'checkbox') buildFilters(tab);
         state.shown = PAGE; run();
       });
     });

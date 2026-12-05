@@ -36,6 +36,19 @@ function grabLiteral(file, name) {
   }
   return vm.runInNewContext("(" + s.slice(i + key.length, k + 1) + ")");
 }
+// Reads the source of `function NAME(...) {...}` out of an HTML/JS file.
+// Regex literals can hold quotes and braces, so the end is found by trying each closing
+// brace until the slice parses as JavaScript.
+function grabFunction(file, name) {
+  const s = fs.readFileSync(file, "utf8");
+  const i = s.indexOf("function " + name + "(");
+  if (i < 0) throw new Error("function " + name + " not found in " + file);
+  for (let k = s.indexOf("}", i); k !== -1; k = s.indexOf("}", k + 1)) {
+    const src = s.slice(i, k + 1);
+    try { new vm.Script(src); return src; } catch (e) { /* not the end yet */ }
+  }
+  throw new Error("could not read function " + name);
+}
 const num = v => (typeof v === "number" && isFinite(v) ? Math.round(v * 100) / 100 : null);
 const clean = s => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -94,7 +107,13 @@ function write(name, meta, cols, rows) {
 
 // 3. Provident, study and pension tracks (Gemel Pro: gemelnet, pensianet).
 {
-  const data = grabLiteral(path.resolve(gemelDir, "index.html"), "DATA");
+  const gemelFile = path.resolve(gemelDir, "index.html");
+  const data = grabLiteral(gemelFile, "DATA");
+  // Track type ("סוג מסלול") uses Gemel Pro's own classification, so both sites agree.
+  const ctx = vm.createContext({ TRACK_ALIASES: grabLiteral(gemelFile, "TRACK_ALIASES") });
+  vm.runInContext(["productType", "canonicalTrack", "rawTrackType", "trackType"]
+    .map(n => grabFunction(gemelFile, n)).join("\n"), ctx);
+  const trackType = g => ctx.trackType(g);
   const productOf = g => {
     if (g.kind === "pension") return g.category === "קרנות חדשות" ? "פנסיה חדשה" : "פנסיה כללית";
     if (g.category === "קרנות השתלמות") return "קרן השתלמות";
@@ -104,7 +123,7 @@ function write(name, meta, cols, rows) {
   };
   const cols = ["id", "name", "company", "product", "track", "open", "fee", "depositFee", "assets", "ytd", "y1", "last"];
   const rows = data.map(g => [
-    g.code, clean(g.name), clean(g.company), productOf(g), clean([g.special, g.sub].filter(Boolean).join(" · ")),
+    g.code, clean(g.name), clean(g.company), productOf(g), clean(trackType(g)),
     g.population === "כלל האוכלוסיה" || g.population === "" ? 1 : 0,
     num(g.fee), num(g.depositFee), num(g.assets), num(g.ytd), num(g.y1), g.last || ""
   ]);
