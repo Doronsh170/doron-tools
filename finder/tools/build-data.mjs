@@ -122,11 +122,14 @@ function write(name, meta, cols, rows) {
     return "קופת גמל";
   };
   const cols = ["id", "name", "company", "product", "track", "open", "fee", "depositFee", "assets", "ytd", "y1", "y3", "last"];
-  const rows = data.map(g => [
+  // Only tracks that reported in the latest month are kept, so stale returns never mix with current ones.
+  const latest = data.reduce((a, g) => (g.last > a ? g.last : a), "");
+  const current = data.filter(g => g.last === latest);
+  const rows = current.map(g => [
     g.code, clean(g.name), clean(g.company), productOf(g), clean(trackType(g)),
     g.population === "כלל האוכלוסיה" || g.population === "" ? 1 : 0,
     num(g.fee), num(g.depositFee), num(g.assets), num(g.ytd), num(g.y1), num(g.tr3), g.last || ""
   ]);
-  const last = data.reduce((a, g) => (g.last > a ? g.last : a), "");
-  write("gemel", { source: "גמל נט ופנסיה נט, רשות שוק ההון", updated: last }, cols, rows);
+  console.log("gemel: hid", data.length - current.length, "tracks that did not report for", latest);
+  write("gemel", { source: "גמל נט ופנסיה נט, רשות שוק ההון", updated: latest }, cols, rows);
 }
