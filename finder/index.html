@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מאתר מוצרי השקעה | Doron Tools</title>
+<meta name="description" content="איתור קרנות נאמנות בישראל, קרנות סל בארה״ב ומסלולי גמל ופנסיה במסך אחד.">
+<link rel="canonical" href="https://doron-tools.com/finder/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(7,121,92)'/%3E%3Cstop offset='1' stop-color='rgb(45,111,186)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23fff' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #f5f7fa;
+    --bg-surface: #ffffff;
+    --bg-hover: #eef1f5;
+    --text-primary: #1a2332;
+    --text-secondary: #4a5769;
+    --text-muted: #616f82;
+    --border: #e2e6ed;
+    --border-strong: #cfd6e0;
+    --focus: #1d5fb0;
+    --action: #1e2a3a;
+    --funds: #2d6fba;  --funds-tint: #eaf1fa;
+    --etf: #7355a4;    --etf-tint: #f1ecf8;
+    --gemel: #07795c;  --gemel-tint: #e6f3ef;
+    --header-h: 64px;
+    --tabs-h: 60px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: 'Heebo', Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Header */
+  .top {
+    height: var(--header-h);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 clamp(12px, 3vw, 28px);
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    display: grid; place-items: center;
+    color: #fff; font-size: 14px; font-weight: 800;
+    background: linear-gradient(135deg, #07795c, #2d6fba);
+  }
+  .title { display: flex; flex-direction: column; min-width: 0; }
+  .title h1 { margin: 0; font-size: clamp(16px, 2.2vw, 20px); font-weight: 800; line-height: 1.2; }
+  .title p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sep { width: 1px; height: 30px; background: var(--border); }
+  .top-actions { margin-inline-start: auto; display: flex; gap: 8px; }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg-hover); }
+
+  /* Tabs */
+  .tabs {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px clamp(12px, 3vw, 28px);
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    appearance: none;
+    font: inherit;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    text-align: right;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+    min-width: 0;
+  }
+  .tab:hover { border-color: var(--border-strong); }
+  .tab-icon {
+    flex: 0 0 auto;
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 18px; font-weight: 800;
+    background: var(--tint); color: var(--c);
+  }
+  .tab-text { display: flex; flex-direction: column; min-width: 0; }
+  .tab-text strong { font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .tab-text span { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab[aria-selected="true"] {
+    border-color: var(--c);
+    background: var(--tint);
+    box-shadow: inset 0 -3px 0 var(--c);
+  }
+  .tab[data-id="funds"] { --c: var(--funds); --tint: var(--funds-tint); }
+  .tab[data-id="etf"]   { --c: var(--etf);   --tint: var(--etf-tint); }
+  .tab[data-id="gemel"] { --c: var(--gemel); --tint: var(--gemel-tint); }
+
+  /* Frames */
+  .stage { position: relative; flex: 1 1 auto; min-height: 0; background: var(--bg-surface); }
+  .stage iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+    background: var(--bg-surface);
+  }
+  .stage iframe[hidden] { display: none; }
+  .loading {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: var(--text-muted); font-size: 14px;
+    pointer-events: none;
+  }
+  .loading[hidden] { display: none; }
+
+  /* Gate (disclaimer) */
+  .gate {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    padding: 20px;
+    background: var(--bg-page);
+    overflow: auto;
+  }
+  .gate[hidden] { display: none; }
+  .gate-card {
+    max-width: 520px; width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px;
+    box-shadow: 0 6px 24px rgba(26, 35, 50, .06);
+  }
+  .gate-card h2 { margin: 0 0 6px; font-size: 19px; }
+  .gate-card .sub { margin: 0 0 16px; font-size: 13px; color: var(--text-muted); }
+  .gate-card .body { font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
+  .gate-card .body p { margin: 0 0 8px; }
+  .gate-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .btn-primary { background: var(--action); color: #fff; border-color: var(--action); }
+  .btn-primary:hover { background: #2c3b50; }
+
+  .foot {
+    flex: 0 0 auto;
+    padding: 7px clamp(12px, 3vw, 28px);
+    font-size: 11.5px; line-height: 1.6;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    :root { --header-h: 56px; }
+    .title p, .sep, .btn .lbl { display: none; }
+    .brand-name { display: none; }
+    .tabs { gap: 6px; padding: 8px 10px; }
+    .tab { flex-direction: column; gap: 4px; padding: 8px 4px; text-align: center; }
+    .tab-icon { width: 30px; height: 30px; font-size: 15px; border-radius: 8px; }
+    .tab-text strong { font-size: 12.5px; }
+    .tab-text span { display: none; }
+    .foot { font-size: 10.5px; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="https://doron-tools.com/" title="חזרה ל־Doron Tools">
+    <span class="brand-mark" aria-hidden="true">DS</span>
+    <span class="brand-name">Doron Tools</span>
+  </a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="title">
+    <h1>מאתר מוצרי השקעה</h1>
+    <p>קרנות נאמנות בישראל, קרנות סל בארה״ב, גמל ופנסיה במסך אחד</p>
+  </div>
+  <div class="top-actions">
+    <a class="btn" id="externalBtn" href="#" target="_blank" rel="noopener" title="פתח את הכלי בחלון חדש">↗ <span class="lbl">פתח בחלון חדש</span></a>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="בחירת מאתר">
+  <button type="button" class="tab" role="tab" data-id="funds" id="tab-funds" aria-controls="stage">
+    <span class="tab-icon" aria-hidden="true">₪</span>
+    <span class="tab-text"><strong>איתור קרנות נאמנות</strong><span>קרנות נאמנות וקרנות סל בישראל</span></span>
+  </button>
+  <button type="button" class="tab" role="tab" data-id="etf" id="tab-etf" aria-controls="stage">
+    <span class="tab-icon" aria-hidden="true">$</span>
+    <span class="tab-text"><strong>איתור קרנות סל בארה״ב</strong><span>חיפוש, סינון והשוואה של ETF</span></span>
+  </button>
+  <button type="button" class="tab" role="tab" data-id="gemel" id="tab-gemel" aria-controls="stage">
+    <span class="tab-icon" aria-hidden="true">◎</span>
+    <span class="tab-text"><strong>איתור גמל ופנסיה</strong><span>גמל, השתלמות ופנסיה</span></span>
+  </button>
+</nav>
+
+<main class="stage" id="stage" role="tabpanel">
+  <div class="loading" id="loading">טוען…</div>
+  <div class="gate" id="gate" hidden>
+    <div class="gate-card" role="dialog" aria-labelledby="gateTitle">
+      <h2 id="gateTitle">גילוי נאות</h2>
+      <p class="sub">יש לקרוא ולאשר לפני הכניסה למאתר הקרנות</p>
+      <div class="body">
+        <p><strong>הכלי מיועד ליועצי השקעות בלבד.</strong></p>
+        <p>המידע המוצג בכלי אינו מהווה ייעוץ השקעות או המלצה לביצוע פעולה כלשהי.</p>
+      </div>
+      <div class="gate-actions">
+        <button type="button" class="btn btn-primary" id="gateAccept">קראתי ואני מאשר</button>
+        <button type="button" class="btn" id="gateOther">מעבר לקרנות סל בארה״ב</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות או המלצה לביצוע פעולה כלשהי. ט.ל.ח.
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOOLS = {
+    funds: { url: 'https://funds.doron-tools.com/', name: 'איתור קרנות נאמנות', gate: true },
+    etf:   { url: 'https://etf.doron-tools.com/US_ETF_Market_Atlas.html#finder', name: 'איתור קרנות סל בארה״ב' },
+    gemel: { url: 'https://gemel.doron-tools.com/', name: 'איתור גמל ופנסיה' }
+  };
+  var ORDER = ['funds', 'etf', 'gemel'];
+  // Same key as the main hub, so accepting in one place counts in both.
+  var GATE_KEY = 'dt_disclaimer_fund-master';
+
+  var stage = document.getElementById('stage');
+  var gate = document.getElementById('gate');
+  var loading = document.getElementById('loading');
+  var externalBtn = document.getElementById('externalBtn');
+  var frames = {};
+  var current = null;
+
+  function accepted() {
+    try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markAccepted() {
+    try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) { /* private mode */ }
+  }
+
+  // Each tool gets its own iframe, created once and kept alive,
+  // so switching tabs does not reset searches or filters.
+  function frameFor(id) {
+    if (frames[id]) return frames[id];
+    var f = document.createElement('iframe');
+    f.title = TOOLS[id].name;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.setAttribute('allow', 'clipboard-write; fullscreen');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-storage-access-by-user-activation');
+    f.hidden = true;
+    f.addEventListener('load', function () { if (current === id) loading.hidden = true; });
+    f.src = TOOLS[id].url;
+    stage.appendChild(f);
+    frames[id] = f;
+    return f;
+  }
+
+  function show(id, push) {
+    if (!TOOLS[id]) id = 'funds';
+    current = id;
+    ORDER.forEach(function (k) {
+      document.getElementById('tab-' + k).setAttribute('aria-selected', k === id ? 'true' : 'false');
+      if (frames[k]) frames[k].hidden = true;
+    });
+    externalBtn.href = TOOLS[id].url;
+    document.title = TOOLS[id].name + ' | מאתר מוצרי השקעה';
+    if (push !== false && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+
+    if (TOOLS[id].gate && !accepted()) {
+      gate.hidden = false;
+      loading.hidden = true;
+      return;
+    }
+    gate.hidden = true;
+    var isNew = !frames[id];
+    var f = frameFor(id);
+    f.hidden = false;
+    loading.hidden = !isNew;
+  }
+
+  ORDER.forEach(function (k) {
+    document.getElementById('tab-' + k).addEventListener('click', function () { show(k); });
+  });
+
+  // Arrow-key navigation between tabs (RTL aware).
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    var i = ORDER.indexOf(current);
+    if (e.key === 'ArrowLeft') i = (i + 1) % ORDER.length;
+    else if (e.key === 'ArrowRight') i = (i + ORDER.length - 1) % ORDER.length;
+    else return;
+    e.preventDefault();
+    show(ORDER[i]);
+    document.getElementById('tab-' + ORDER[i]).focus();
+  });
+
+  document.getElementById('gateAccept').addEventListener('click', function () { markAccepted(); show('funds'); });
+  document.getElementById('gateOther').addEventListener('click', function () { show('etf'); });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+
+  show(location.hash.slice(1) || 'funds', false);
+})();
+</script>
+</body>
+</html>
