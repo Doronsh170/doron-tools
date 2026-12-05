@@ -84,7 +84,12 @@ function write(name, meta, cols, rows) {
     e.Symbol, clean(e.Name), clean(e.Issuer), labels[e.Category] || e.Category || "",
     num(e.ExpenseRatioPct), e.AUM_USD || null, num(e.YTDPct), num(e.Return1YPct), num(e.Return3YAnnPct), num(e.YieldTTMPct)
   ]);
-  write("etf", { source: "קובץ ETF ראשי", updated: "2026-10-27" }, cols, rows);
+  // The atlas records its own refresh date as dd.mm.yyyy in SOURCE.refreshed.
+  const src = grabLiteral(atlas, "SOURCE");
+  const m = String(src.refreshed || "").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (!m) throw new Error("ETF refresh date not found in the atlas (SOURCE.refreshed)");
+  const updated = m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0");
+  write("etf", { source: "ETF Explorer", updated }, cols, rows);
 }
 
 // 3. Provident, study and pension tracks (Gemel Pro: gemelnet, pensianet).
