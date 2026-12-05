@@ -181,6 +181,7 @@
   /* ---------- Gate ---------- */
   .gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(10,24,44,.45); }
   .gate[hidden] { display: none; }
+  body.gated { overflow: hidden; }
   .gate-card { max-width: 500px; width: 100%; background: #fff; border-radius: 22px; padding: 28px 26px; box-shadow: 0 20px 50px rgba(10,24,44,.25); }
   .gate-card h2 { margin: 6px 0 4px; font-size: 20px; }
   .gate-card .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
@@ -334,19 +335,17 @@
   <div class="drawer-body"><dl id="dList"></dl><p class="drawer-foot" id="dFoot"></p></div>
 </aside>
 
-<!-- Disclaimer gate (funds) -->
+<!-- Disclaimer gate: shown once per visit, on entry -->
 <div class="gate" id="gate" hidden>
-  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle" data-id="funds">
-    <span class="card-icon" aria-hidden="true"><svg class="i"><use href="#ic-funds"></use></svg></span>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <h2 id="gateTitle">גילוי נאות</h2>
-    <p class="sub">יש לקרוא ולאשר לפני הכניסה למאתר הקרנות</p>
+    <p class="sub">יש לקרוא ולאשר לפני הכניסה לאתר</p>
     <div class="body">
       <p>דורון שרייבמן, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך. המידע כללי ואינו מהווה ייעוץ השקעות ואינו תחליף לייעוץ המתחשב בנתונים ובצרכים האישיים; ככל שלא צוין אחרת, לכותב אין עניין אישי בנושא הפרסום.</p>
       <p>אין לראות במידע המלצה לקנייה, מכירה או החזקה של ניירות ערך. כל שימוש במידע ובכלי נעשה באחריות המשתמש. ט.ל.ח.</p>
     </div>
     <div class="gate-actions">
       <button type="button" class="btn btn-primary" id="gateAccept">קראתי ואני מאשר</button>
-      <button type="button" class="btn" id="gateBack">חזרה</button>
     </div>
   </div>
 </div>
@@ -407,7 +406,6 @@
       sub: 'קרנות נאמנות וקרנות סל הנסחרות בישראל, מנתוני מאי״ה.',
       placeholder: 'שם קרן, מספר קרן או מנהל. למשל: S&P 500, כספית, הראל',
       quick: ['S&P 500', 'Nasdaq 100', 'ת״א 125', 'כספית', 'אג״ח חו״ל', 'אג״ח מדינה'],
-      gate: true,
       rec: function (r) { return { id: r[0], name: r[1], manager: r[2], major: r[3], main: r[4], type: r[5], fee: r[6], trusteeFee: r[7], shares: r[8], fx: r[9], assets: r[10], ytd: r[11], y1: r[12], std: r[13], asOf: r[14], alias: r[15] }; },
       hay: function (x) { return [x.name, x.id, x.manager, x.major, x.main, x.type, x.alias].join(' '); },
       filters: [
@@ -507,7 +505,7 @@
   var FEE_STEPS = [0.1, 0.25, 0.5, 0.75, 1, 1.5];
   var ORDER = ['funds', 'etf', 'gemel'];
   var PAGE = 50;
-  var GATE_KEY = 'dt_disclaimer_fund-master';
+  var GATE_KEY = 'dt_disclaimer_finder';
   var BASE_TITLE = 'מאתר מוצרי השקעה | Doron Tools';
 
   var $ = function (id) { return document.getElementById(id); };
@@ -649,7 +647,6 @@
 
   function openTab(tab) {
     if (!TOOLS[tab]) { showLanding(); return; }
-    if (TOOLS[tab].gate && !accepted()) { pendingTab = tab; $('gate').hidden = false; $('gateAccept').focus(); return; }
     saveTab();
     var t = TOOLS[tab];
     state.tab = tab;
@@ -698,14 +695,15 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Gate ---------- */
-  var pendingTab = null;
+  /* ---------- Gate (once per visit) ---------- */
   function accepted() { try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return false; } }
   $('gateAccept').addEventListener('click', function () {
     try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) { /* private mode */ }
-    $('gate').hidden = true; openTab(pendingTab || 'funds');
+    $('gate').hidden = true;
+    document.body.classList.remove('gated');
   });
-  $('gateBack').addEventListener('click', function () { $('gate').hidden = true; if (!state.tab) showLanding(); });
+  // Keep keyboard focus inside the dialog while it is open.
+  $('gate').addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); $('gateAccept').focus(); } });
 
   /* ---------- Drawer ---------- */
   var lastFocus = null;
@@ -774,6 +772,11 @@
 
   var h = location.hash.slice(1);
   if (TOOLS[h]) openTab(h);
+  if (!accepted()) {
+    $('gate').hidden = false;
+    document.body.classList.add('gated');
+    $('gateAccept').focus();
+  }
 })();
 </script>
 </body>
