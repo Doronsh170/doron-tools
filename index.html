@@ -595,23 +595,13 @@
   #home .topic-tile{padding:20px;gap:6px;border-radius:18px;min-width:0}
   #home .topic-tile::after{top:22px;bottom:auto;left:18px;font-size:20px}
   #home .topic-tile-heading{padding-inline-end:26px;border-inline-start:4px solid var(--cat-color);padding-inline-start:10px}
-  .preview-note{font-size:13px;color:#475569;line-height:1.5}
-  .preview{display:flex;flex-direction:column;justify-content:space-evenly;margin-top:auto;height:136px;width:100%;gap:5px;font-size:13px}
-  .atlas{display:grid;grid-template-columns:1820fr 1740fr 1545fr;grid-template-rows:803fr 742fr;direction:ltr;color:white;gap:3px;border-radius:10px;overflow:hidden}
-  .atlas b{display:grid;place-content:center;text-align:center;font-size:16px;background:#106778}
-  .atlas b:first-child{grid-row:span 2;background:#0c495d;font-size:21px}
-  .atlas b:nth-child(2){grid-row:span 2;background:#09586a;font-size:19px}
-  .atlas b:last-child{background:#157e80}
-  .atlas small{font-weight:500}
-  .stat-row{display:grid;grid-template-columns:8.5em 1fr 4em;align-items:center;gap:6px}
-  .stat-row i{background:var(--cat-tint);border-radius:4px;overflow:hidden}
-  .stat-row i:before{content:"";display:block;width:var(--bar);height:10px;background:var(--cat-color);border-radius:4px}
-  .stat-row b{text-align:left;font-variant-numeric:tabular-nums}
-  .reviews-bars .stat-row{font-size:16px;grid-template-columns:6em 1fr 4em}
-  .reviews-bars i{direction:ltr}
-  .reviews-bars i:before{height:22px;background:linear-gradient(90deg,#f7b753,#b35b18)}
-  .preview svg{width:100%;height:102px;background:repeating-linear-gradient(0deg,#deebe7 0 1px,transparent 1px 25px)}
-  .legend{display:flex;justify-content:space-between;gap:4px;font-size:12px;flex-wrap:wrap}
+  #home .topic-tile{min-height:112px;justify-content:center;gap:9px;padding:22px 24px;box-shadow:none}
+  #home .topic-tile-heading{font-size:19px}
+  #home .topic-tile-sub{flex:none;font-size:14px;padding-inline-start:14px}
+  #home .topic-tile::after{top:24px;color:#62778a;font-size:16px}
+  #home .home-head{padding:32px}
+  .signal-art{opacity:.55}
+  .nav-item .nav-item-meta,.nav-item-text br{display:none}
   .founder-copy a{display:inline-block;color:#075f97;font-weight:700;margin-top:8px}
   @media(max-width:1050px){.signal-art{opacity:.4}#home .topic-tile{padding:15px}}
   @media(max-width:760px){#home .topic-index{grid-template-columns:1fr}.signal-art{opacity:.24;width:70%}#home .home-head{padding:24px 18px}.stat-row{font-size:12px}}
@@ -683,8 +673,8 @@
       <div id="toolGroups" hidden></div>
       <button type="button" class="category-back" id="categoryBack" hidden>חזרה לכל הקטגוריות</button>
 
-      <details open class="founder-profile" aria-labelledby="founderHeading">
-        <summary class="founder-heading" id="founderHeading">מאחורי הפלטפורמה</summary>
+      <details class="founder-profile" aria-labelledby="founderHeading">
+        <summary class="founder-heading" id="founderHeading">מאחורי הפלטפורמה · דורון שרייבמן</summary>
         <div class="founder-layout">
           <img class="founder-portrait" src="./doron-profile.png" alt="דורון שרייבמן" width="1248" height="1248" loading="lazy" decoding="async">
           <div class="founder-copy">
@@ -944,44 +934,12 @@
     var navHtml = '';
     var groupsHtml = '';
 
-    // Dated examples from the Atlas, Fear & Greed study, weekly review and Gemel Net calculator.
-    function previewFor(id) {
-      function panel(note, style, content) {
-        return '<span class="preview-note">'+note+'</span><span class="preview '+style+'">'+content+'</span>';
-      }
-      function bars(rows, max) {
-        return rows.map(function(row) {
-          return '<span class="stat-row"><bdi>'+row[0]+'</bdi><i style="--bar:'+Math.abs(row[1])*100/max+'%"></i><b dir="ltr">'+row[1].toFixed(2)+'%</b></span>';
-        }).join('');
-      }
-      if (id === 'discovery') {
-        return panel('נכסי קרנות סל במיליארדי דולר · 12.12.2026','atlas',
-          [['VTI','1,820'],['VOO','1,740'],['IVV','803'],['SPY','742']].map(function(f){
-            return '<b>'+f[0]+'<small>$'+f[1]+'</small></b>';
-          }).join(''));
-      }
-      if (id === 'research') {
-        return panel('תשואה ממוצעת של <bdi>S&P 500</bdi> בשלושת החודשים שאחרי מדידת הסנטימנט','',
-          bars([['פחד קיצוני',4.57],['פחד',2.97],['ניטרלי',3.11],['תאוות בצע',2.74],['תאוות בצע קיצונית',1.33]],5));
-      }
-      if (id === 'reviews') {
-        return panel('מתוך הסקירה השבועית · שינוי במדדים בשבוע שהסתיים ב־11.12.2026','reviews-bars',
-          bars([['S&P 500',-3.13],['Nasdaq 100',-2.11]],3.5));
-      }
-      // Year-end balances on 100 NIS, no contributions or fees, Jan 1999 through Dec 2025.
-      var balances = [[100,118.96,117.96,121.88,110.67,145.45,170.98,215.1,250.55,313.49,152.53,287.58,336.48,260.89,287.11,358.02,368.63,385.11,397.02,457.68,437,538.56,584.74,716.05,612.69,676.12,816.71,1040.86],[100,114.91,119.49,128.21,129.3,148.87,162.3,184.35,197.54,217.6,179.77,241.95,269.16,253.32,281.47,315.12,329.87,338.78,344.87,373.4,371.71,418.45,441.83,508.66,470.79,500.04,559.76,650.33],[100,108.39,116.23,130.68,134.27,149.26,158.85,170.08,178.3,189.07,197.29,228.21,246.41,254.8,278.2,289.96,301.66,305.46,309.16,321.79,319.05,342.43,347.54,359.24,338.83,354.21,375.48,400.5]];
-      var colors = ['#006147','#21804e','#526c28'];
-      var names = ['מניות','כללי','אשראי ואג״ח'];
-      var lines = '', legend = '';
-      balances.forEach(function(values,i){
-        var points = values.map(function(v,j){return (j*14)+','+(100-v/11);});
-        lines += '<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.5" points="'+points.join(' ')+'"/>';
-        legend += '<b style="color:'+colors[i]+'">'+names[i]+' '+Math.round(values[27]).toLocaleString('en-US')+' ₪</b>';
-      });
-      return panel('שווי 100 ₪ במסלולים לדוגמה · 1999 עד 2025, ברוטו','',
-        '<svg aria-hidden="true" viewBox="0 0 378 102" preserveAspectRatio="none">'+lines+'</svg><span class="legend">'+legend+'</span>');
-    }
-  
+    var summaries = {
+      discovery: 'קרנות נאמנות, קרנות סל ומניות',
+      research: 'התנהגות השוק וביצועים לאורך זמן',
+      reviews: 'סקירות מוול סטריט ומישראל',
+      planning: 'השוואת מסלולים ומחשבון חיסכון'
+    };
     var topicsHtml = '';
 
     CATEGORIES.forEach(function (cat) {
@@ -990,7 +948,7 @@
 
       topicsHtml += '<button type="button" class="topic-tile" data-category="' + cat.id + '" style="--cat-color:' + cat.color + ';--cat-tint:' + cat.tint + '">' +
         '<span class="topic-tile-heading">' + cat.label + '</span>' +
-        previewFor(cat.id) + '</button>';
+        '<span class="topic-tile-sub">' + summaries[cat.id] + '</span></button>';
 
       navHtml +=
         '<div class="nav-group" role="group" aria-label="' + cat.label + '" style="--cat-color:' + cat.color + ';--cat-tint:' + cat.tint + '">' +
