@@ -990,8 +990,7 @@
 
       topicsHtml += '<button type="button" class="topic-tile" data-category="' + cat.id + '" style="--cat-color:' + cat.color + ';--cat-tint:' + cat.tint + '">' +
         '<span class="topic-tile-heading">' + cat.label + '</span>' +
-        '<span class="topic-tile-sub">' + cat.info + '</span>' +
-        '<span class="topic-tile-count">' + items.length + ' פריטים בתחום</span></button>';
+        previewFor(cat.id) + '</button>';
 
       navHtml +=
         '<div class="nav-group" role="group" aria-label="' + cat.label + '" style="--cat-color:' + cat.color + ';--cat-tint:' + cat.tint + '">' +
@@ -1011,7 +1010,7 @@
         '<section id="topic-' + cat.id + '" class="tool-group" style="--cat-color:' + cat.color + ';--cat-strong:' + cat.strong + ';--cat-tint:' + cat.tint + '">' +
           '<div class="group-head">' +
             '<h2><span class="dot" style="background:' + cat.color + '"></span>' + cat.label + '</h2>' +
-            '<span class="group-count">' + items.length + ' פריטים</span>' +
+            '<span class="group-count">' + (items.length === 1 ? 'פריט אחד' : items.length + ' פריטים') + '</span>' +
           '</div>' +
           '<div class="tool-grid">' +
             items.map(function (t) {
