@@ -585,6 +585,26 @@
   @media(max-width:600px) { #home .home-head { border-radius:22px; padding:26px 21px; margin-bottom:16px; } #home .topic-index { gap:10px; } #home .topic-tile { min-height:165px; padding:15px 12px; border-radius:17px; gap:8px; } #home .topic-tile-heading { font-size:16px; } #home .topic-tile-sub { font-size:12px; } #home .topic-tile-count { font-size:11px; padding:4px 7px; margin-inline-end:15px; } #home .topic-tile::after { inset-inline-end:10px; bottom:14px; font-size:14px; } }
   @media(max-width:350px) { #home .topic-index { grid-template-columns:1fr; } }
   @media(prefers-reduced-motion:reduce) { #home .topic-tile:hover,#home .topic-tile:active { transform:none; } }
+
+  /* Research previews */
+  #home .home-head {padding:clamp(26px,3vw,44px);border-radius:20px}
+  #home .home-head::after,#home .topic-tile::before{display:none}
+  #home .home-head .knowledge-eyebrow{font-size:clamp(13px,1.25vw,18px)!important;background:none;border:0;padding:0}
+  .signal-art{position:absolute;left:0;bottom:0;width:42%;height:88%;z-index:-1;pointer-events:none}
+  #home .topic-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #home .topic-tile{padding:20px;gap:6px;border-radius:18px;min-width:0}
+  #home .topic-tile::after{top:22px;bottom:auto;left:18px;font-size:20px}
+  #home .topic-tile-heading{padding-inline-end:26px;border-inline-start:4px solid var(--cat-color);padding-inline-start:10px}
+  #home .topic-tile{min-height:112px;justify-content:center;gap:9px;padding:22px 24px;box-shadow:none}
+  #home .topic-tile-heading{font-size:19px}
+  #home .topic-tile-sub{flex:none;font-size:14px;padding-inline-start:14px}
+  #home .topic-tile::after{top:24px;color:#62778a;font-size:16px}
+  #home .home-head{padding:32px}
+  .signal-art{opacity:.55}
+  .nav-item .nav-item-meta,.nav-item-text br{display:none}
+  .founder-copy a{display:inline-block;color:#075f97;font-weight:700;margin-top:8px}
+  @media(max-width:1050px){.signal-art{opacity:.4}#home .topic-tile{padding:15px}}
+  @media(max-width:760px){#home .topic-index{grid-template-columns:1fr}.signal-art{opacity:.24;width:70%}#home .home-head{padding:24px 18px}.stat-row{font-size:12px}}
 </style>
 </head>
 <body>
@@ -643,9 +663,10 @@
   <div class="home" id="home">
     <div class="home-inner">
       <header class="home-head">
-        <p class="knowledge-eyebrow">ספריית הידע של דורון שרייבמן</p>
-        <h1>ידע, מחקר וכלים לשוק ההון</h1>
-        <p>מקום אחד ללימוד ולחקירה עצמאית של שוק ההון. בחרו תחום ידע, הכירו את הכלים וגשו למחקרים ולהמחשות.</p>
+        <p class="knowledge-eyebrow">דורון שרייבמן | פיננסים, דאטה וחדשנות</p>
+        <h1>שוק ההון דרך הנתונים</h1>
+        <p>מחקרים עצמאיים, כלי ניתוח והמחשות אינטראקטיביות</p>
+        <svg class="signal-art" aria-hidden="true" viewBox="0 0 490 170" preserveAspectRatio="none" fill="none" stroke="#4de4d0" stroke-opacity=".38"><path d="M-5 30 C80 -50 120 200 230 101 S370 167 490 160"/><path d="M-5 34 C80 -41 120 193 230 103 S370 167 490 160"/><path d="M-5 38 C80 -32 120 186 230 105 S370 167 490 160"/><path d="M-5 42 C80 -23 120 179 230 107 S370 167 490 160"/><path d="M-5 46 C80 -14 120 172 230 109 S370 167 490 160"/><path d="M-5 50 C80 -5 120 165 230 111 S370 167 490 160"/><path d="M-5 54 C80 4 120 158 230 113 S370 167 490 160"/><path d="M-5 58 C80 13 120 151 230 115 S370 167 490 160"/><path d="M-5 62 C80 22 120 144 230 117 S370 167 490 160"/><path d="M-5 66 C80 31 120 137 230 119 S370 167 490 160"/><path d="M-5 70 C80 40 120 130 230 121 S370 167 490 160"/><path d="M-5 74 C80 49 120 123 230 123 S370 167 490 160"/><path d="M-5 78 C80 58 120 116 230 125 S370 167 490 160"/><path d="M-5 82 C80 67 120 109 230 127 S370 167 490 160"/><path d="M-5 86 C80 76 120 102 230 129 S370 167 490 160"/><path d="M-5 90 C80 85 120 95 230 131 S370 167 490 160"/><path d="M-5 94 C80 94 120 88 230 133 S370 167 490 160"/><path d="M-5 98 C80 103 120 81 230 135 S370 167 490 160"/></svg>
       </header>
 
       <nav class="topic-index" id="topicIndex" aria-label="מעבר לתחומי ידע"></nav>
@@ -653,15 +674,15 @@
       <button type="button" class="category-back" id="categoryBack" hidden>חזרה לכל הקטגוריות</button>
 
       <details class="founder-profile" aria-labelledby="founderHeading">
-        <summary class="founder-heading" id="founderHeading">מאחורי הפלטפורמה</summary>
+        <summary class="founder-heading" id="founderHeading">מאחורי הפלטפורמה · דורון שרייבמן</summary>
         <div class="founder-layout">
           <img class="founder-portrait" src="./doron-profile.png" alt="דורון שרייבמן" width="1248" height="1248" loading="lazy" decoding="async">
           <div class="founder-copy">
         <h3 class="founder-name">דורון שרייבמן</h3>
         <p class="founder-role">פיננסים, דאטה וחדשנות</p>
         <p>בעל כ־20 שנות ניסיון בשוק ההון ובמערכת הבנקאית, בעל רישיון יועץ השקעות מטעם רשות ניירות ערך, בוגר תואר ראשון בתחום הפיננסים ובעל הכשרה מקצועית בתחומי <bdi>Data Analytics</bdi> ו־<bdi>BI</bdi>.</p>
-        <p>מתוך שילוב של ניסיון מקצועי בעולם ההשקעות ותשוקה לטכנולוגיה וחדשנות, פיתחתי את <bdi>Doron Tools</bdi>, פלטפורמה עצמאית המשלבת ידע פיננסי, ניתוח נתונים וכלים טכנולוגיים מתקדמים.</p>
-        <p>החזון שלי הוא להנגיש מידע פיננסי מורכב באמצעות כלים חכמים, ידידותיים למשתמש ומבוססי נתונים.</p>
+        <p>הקמתי את <bdi>Doron Tools</bdi> מתוך סקרנות מקצועית. כאן אני משתף מחקרים וכלים שפיתחתי באופן עצמאי כדי לבחון שאלות שמעסיקות אותי בשוק ההון בעזרת נתונים.</p>
+        <a href="https://www.linkedin.com/in/doron-sheribman-a60bb5227/" target="_blank" rel="noopener noreferrer" aria-label="דורון שרייבמן בלינקדאין">LinkedIn ↗</a>
           </div>
         </div>
       </details>
@@ -912,6 +933,13 @@
     var groups = $('toolGroups');
     var navHtml = '';
     var groupsHtml = '';
+
+    var summaries = {
+      discovery: 'קרנות נאמנות, קרנות סל ומניות',
+      research: 'התנהגות השוק וביצועים לאורך זמן',
+      reviews: 'סקירות מוול סטריט ומישראל',
+      planning: 'השוואת מסלולים ומחשבון חיסכון'
+    };
     var topicsHtml = '';
 
     CATEGORIES.forEach(function (cat) {
@@ -920,8 +948,7 @@
 
       topicsHtml += '<button type="button" class="topic-tile" data-category="' + cat.id + '" style="--cat-color:' + cat.color + ';--cat-tint:' + cat.tint + '">' +
         '<span class="topic-tile-heading">' + cat.label + '</span>' +
-        '<span class="topic-tile-sub">' + cat.info + '</span>' +
-        '<span class="topic-tile-count">' + items.length + ' פריטים בתחום</span></button>';
+        '<span class="topic-tile-sub">' + summaries[cat.id] + '</span></button>';
 
       navHtml +=
         '<div class="nav-group" role="group" aria-label="' + cat.label + '" style="--cat-color:' + cat.color + ';--cat-tint:' + cat.tint + '">' +
@@ -941,7 +968,7 @@
         '<section id="topic-' + cat.id + '" class="tool-group" style="--cat-color:' + cat.color + ';--cat-strong:' + cat.strong + ';--cat-tint:' + cat.tint + '">' +
           '<div class="group-head">' +
             '<h2><span class="dot" style="background:' + cat.color + '"></span>' + cat.label + '</h2>' +
-            '<span class="group-count">' + items.length + ' פריטים</span>' +
+            '<span class="group-count">' + (items.length === 1 ? 'פריט אחד' : items.length + ' פריטים') + '</span>' +
           '</div>' +
           '<div class="tool-grid">' +
             items.map(function (t) {
